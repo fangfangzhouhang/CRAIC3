@@ -1,0 +1,452 @@
+/* ==================== 文化源流内容样式 ==================== */
+
+.culture-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 60vh;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 244, 255, 0.9));
+    backdrop-filter: blur(10px);
+}
+
+.culture-content h3 {
+    text-align: center;
+    font-size: 2rem;
+    color: #4664b4;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.culture-content h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, #4664b4, #7a8fd4);
+    border-radius: 2px;
+}
+
+/* 时间轴样式 */
+.timeline-section {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding: 40px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, #4664b4, #7a8fd4, #4664b4);
+    z-index: 0;
+}
+
+.timeline-item {
+    position: relative;
+    flex: 1;
+    min-width: 280px;
+    margin: 0 15px;
+    text-align: center;
+    z-index: 1;
+}
+
+.timeline-dot {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 4px solid #4664b4;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 8px rgba(70, 100, 180, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.5);
+    box-shadow: 0 0 0 12px rgba(70, 100, 180, 0.2);
+}
+
+.timeline-card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(70, 100, 180, 0.1);
+    border: 1px solid rgba(70, 100, 180, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-card {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(70, 100, 180, 0.2);
+    border-color: #4664b4;
+}
+
+.timeline-year {
+    display: inline-block;
+    background: linear-gradient(135deg, #4664b4, #7a8fd4);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.timeline-card h4 {
+    color: #4664b4;
+    font-size: 1.2rem;
+    margin: 15px 0 10px;
+    font-weight: 600;
+}
+
+.timeline-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 节气模块样式 */
+.solar-term-section {
+    max-width: 600px;
+    margin: 0 auto 80px;
+}
+
+.solar-term-card {
+    background: linear-gradient(135deg, rgba(70, 100, 180, 0.05), rgba(122, 143, 212, 0.05));
+    border: 2px solid #4664b4;
+    border-radius: 16px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(70, 100, 180, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.solar-term-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(70, 100, 180, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.solar-term-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(70, 100, 180, 0.2);
+    border-color: #7a8fd4;
+}
+
+.solar-term-name {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #4664b4;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.solar-term-date {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.solar-term-quote {
+    position: relative;
+    padding: 20px 0;
+    color: #333;
+}
+
+.solar-term-quote i {
+    color: #4664b4;
+    opacity: 0.6;
+    font-size: 24px;
+}
+
+.solar-term-quote i:first-child {
+    margin-right: 10px;
+}
+
+.solar-term-quote i:last-child {
+    margin-left: 10px;
+}
+
+.solar-term-quote p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 15px 0;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* 非遗卡片样式 */
+.intangible-heritage-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.heritage-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.heritage-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 0 1 calc(33.333% - 27px);
+    min-width: 250px;
+    text-align: center;
+}
+
+.heritage-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4664b4, #7a8fd4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 25px rgba(70, 100, 180, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.heritage-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.heritage-card:hover .heritage-circle {
+    transform: scale(1.15) rotateY(5deg);
+    box-shadow: 0 15px 40px rgba(70, 100, 180, 0.4);
+}
+
+.heritage-card:hover .heritage-circle::before {
+    left: 100%;
+}
+
+.heritage-card h4 {
+    font-size: 1.5rem;
+    color: #4664b4;
+    margin: 15px 0 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.heritage-card:hover h4 {
+    color: #7a8fd4;
+    font-size: 1.6rem;
+}
+
+.heritage-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.heritage-card:hover p {
+    color: #333;
+}
+
+/* 模态框样式 */
+.heritage-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #f0f0f0;
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.modal-close:hover {
+    background: #e0e0e0;
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 40px 30px;
+}
+
+.modal-body h2 {
+    background: linear-gradient(135deg, #4664b4, #7a8fd4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2rem;
+    margin: 0 0 30px;
+    font-weight: 700;
+}
+
+.modal-body h3 {
+    color: #4664b4;
+    font-size: 1.2rem;
+    margin: 25px 0 12px;
+    font-weight: 600;
+}
+
+.modal-body p {
+    color: #333;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .culture-content {
+        padding: 40px 15px;
+    }
+
+    .culture-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    .timeline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .timeline-item {
+        margin: 20px 0;
+    }
+
+    .timeline-dot {
+        margin-bottom: 20px;
+    }
+
+    .heritage-cards {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .heritage-card {
+        flex: 1;
+    }
+
+    .modal-body {
+        padding: 30px 20px;
+    }
+
+    .modal-body h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .solar-term-card {
+        padding: 30px 20px;
+    }
+
+    .solar-term-name {
+        font-size: 2rem;
+    }
+
+    .heritage-circle {
+        width: 140px;
+        height: 140px;
+        font-size: 45px;
+    }
+
+    .heritage-card h4 {
+        font-size: 1.2rem;
+    }
+}

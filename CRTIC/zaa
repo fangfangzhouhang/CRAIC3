@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华理体育荣誉长廊 - 高视觉效果</title>
+<style>
+body{margin:0;overflow:hidden;font-family: '微软雅黑',sans-serif;background:#001a33;color:#fff;}
+#info{position:absolute;top:10px;left:10px;z-index:10;background:rgba(0,0,0,0.6);padding:12px;border-radius:5px;}
+#speedControl{width:160px;vertical-align:middle;}
+#modal{position:absolute;top:0;left:0;width:100%;height:100%;display:none;justify-content:center;align-items:center;background:rgba(0,0,0,0.75);z-index:100;}
+#modalContent{background:#001a33;border:3px solid gold;border-radius:12px;padding:20px;width:420px;max-width:90%;text-align:center;color:#ffd700;}
+#modalContent img{width:100%;margin-top:12px;border-radius:6px;}
+#endMessage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:42px;color:#ffd700;display:none;z-index:200;text-shadow:0 0 15px gold;}
+canvas{display:block;}
+</style>
+<script type="importmap">
+{
+"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+}
+}
+</script>
+</head>
+<body>
+<div id="info">
+操作提示：WASD移动，鼠标环顾，靠近展牌点击查看详情<br>
+移动速度: <span id="speedValue">4</span>
+<input type="range" id="speedControl" min="2" max="8" value="4" step="0.5">
+</div>
+<div id="modal">
+  <div id="modalContent">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <img id="modalImg" src="" alt="获奖照片占位">
+    <button id="closeModal">关闭</button>
+  </div>
+</div>
+<div id="endMessage">华理体育，永不止步</div>
+<script type="module">
+import * as THREE from 'three';
+import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x001a33);
+scene.fog = new THREE.FogExp2(0x001a33,0.015);
+
+const camera = new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,250);
+camera.position.set(0,2,10);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(window.innerWidth,window.innerHeight);
+labelRenderer.domElement.style.position='absolute';
+labelRenderer.domElement.style.top='0';
+document.body.appendChild(labelRenderer.domElement);
+
+const controls = new PointerLockControls(camera,document.body);
+document.body.addEventListener('click',()=>controls.lock());
+
+// 地面
+const floorMat=new THREE.MeshStandardMaterial({color:0x0b132b,metalness:0.4,roughness:0.2});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,150),floorMat);
+floor.rotation.x=-Math.PI/2;
+scene.add(floor);
+
+// 光照
+const ambient=new THREE.AmbientLight(0xffffff,0.4); scene.add(ambient);
+const spot=new THREE.SpotLight(0xffffff,1.5); spot.position.set(0,12,0); scene.add(spot); scene.add(spot.target);
+
+// 荣誉牌数据
+const honors=[
+{year:1988,title:"上海市大学生运动会团体冠军"},
+{year:1998,title:"全国大学生田径锦标赛男子100米金牌"},
+{year:2005,title:"华理乒乓球队全国大学生混双冠军"},
+{year:2012,title:"校足球队打入中国大学生足球联赛总决赛"},
+{year:2018,title:"第18届亚运会赛艇项目铜牌（华理学子）"},
+{year:2023,title:"CUBA东南赛区篮球亚军"},
+{year:2025,title:"全国大学生田径团体奖"},
+{year:2026,title:"全国大学生乒乓球赛团体金牌"}
+];
+
+const exhibits=[];
+for(let i=0;i<honors.length;i++){
+const side=i%2===0?-6:6;
+const z=-i*6;
+const box=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,2,32), new THREE.MeshStandardMaterial({color:0xffd700}));
+box.position.set(side,1,z); box.castShadow=true;
+scene.add(box);
+
+const canvas=document.createElement('canvas'); canvas.width=256; canvas.height=128;
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='gold'; ctx.font='22px sans-serif'; ctx.textAlign='center';
+ctx.fillText(`${honors[i].year}`,128,40); ctx.fillText(honors[i].title,128,80);
+const tex=new THREE.CanvasTexture(canvas);
+const labelMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,1),

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="智创工坊 - 华理·劳动书院" />
+    <title>智创工坊 · 华理劳动书院</title>
+    <link rel="stylesheet" href="main style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+</head>
+
+<body class="news-page smart-page">
+    <header>
+        <div class="top-nav-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告..." aria-label="搜索" />
+                <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div id="user-status">
+                <a href="profile.html" class="btn login-btn" target="_blank" aria-label="个人中心">
+                    个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <a href="feedback.html" class="btn forum-btn" aria-label="用户反馈">
+                用户反馈 <i class="fas fa-comments" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="time-display" role="status" aria-live="polite">
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <h1>智创工坊</h1>
+            <h2 class="subtitle">AI赋能劳动·创意实验室</h2>
+
+            <nav>
+                <ul id="nav">
+                    <li class="slide2"></li>
+                    <li><a href="main page.html">首页</a></li>
+                    <li><a href="sports.html">跃动</a></li>
+                    <li><a href="service.html">力行</a></li>
+                    <li><a href="smart.html" class="active">智创</a></li>
+                    <li><a href="art.html">艺境</a></li>
+                    <li><a href="me.html">我域</a></li>
+                </ul>
+            </nav>
+
+            <!-- AI劳动诗人 -->
+            <section class="smart-section">
+                <h3>AI劳动诗人</h3>
+                <div class="card">
+                    <p style="color: #999; font-size: 0.95rem;">输入你的心情，AI为你生成一首劳动诗。</p>
+                    <div style="display: flex; gap: 10px; margin: 1rem 0;">
+                        <input type="text" id="mood-input" placeholder="例如：今天除草很累..." style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px;" />
+                        <button id="generate-poem" class="btn forum-btn">生成诗句</button>
+                    </div>
+                    <div id="poem-output" style="background: #f9f9f9; padding: 1.2rem; border-radius: 8px; min-height: 100px; display: none;">
+                        <p id="poem-text" style="font-size: 1.1rem; line-height: 1.8; color: #333;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 照片智能标签 -->
+            <section class="smart-section">
+                <h3>照片智能标签</h3>
+                <div class="card">
+                    <p style="color: #999; font-size: 0.95rem;">上传劳动照片，AI自动识别并添加标签。</p>
+                    <div style="margin: 1rem 0;">
+                        <input type="file" id="photo-input" accept="image/*" style="display: none;" />
+                        <button id="photo-upload-btn" class="btn forum-btn" style="margin-bottom: 1rem;">
+                            <i class="fas fa-upload"></i> 选择照片
+                        </button>
+                    </div>
+                    <div id="photo-preview" style="display: none; margin: 1rem 0;">
+                        <img id="preview-img" src="" style="max-width: 100%; max-height: 300px; border-radius: 8px;" />
+                    </div>
+                    <div id="tags-output" style="display: none; margin-top: 1rem;">
+                        <p><strong>识别标签：</strong></p>
+                        <div id="tags-container" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                        <p style="color: #999; font-size: 0.9rem; margin-top: 10px;">点击标签可编辑</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 劳动盲盒 -->
+            <section class="smart-section">
+                <h3>劳动盲盒</h3>
+                <div class="card">
+                    <p style="color: #999; font-size: 0.95rem;">点击抽徽章，赚取你的劳动成就！</p>
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <button id="draw-badge" class="btn forum-btn" style="font-size: 1.2rem; padding: 15px 40px;">
+                            <i class="fas fa-gift"></i> 抽取徽章
+                        </button>
+                    </div>
+                    <div id="badge-notification" style="display: none; background: #e8f5e9; border: 2px solid #4caf50; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1rem 0;">
+                        <h4 style="color: #2e7d32; margin: 0 0 0.5rem;">恭喜获得！</h4>
+                        <p id="badge-name" style="font-size: 1.1rem; color: #333; margin: 0;"></p>
+                    </div>
+                    <p style="text-align: center; color: #999; margin-top: 1rem; font-size: 0.95rem;">
+                        <strong>我的徽章：</strong> <span id="badge-count">0</span> 枚
+                    </p>
+                </div>
+            </section>
+
+            <!-- 徽章墙 -->
+            <section class="smart-section">
+                <h3>我的徽章墙</h3>
+                <div class="card">
+                    <div id="badge-wall" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 12px;"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                userStatus.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: white; font-size: 14px;">欢迎，${user.nickname}</span>
+                        <a href="profile.html" class="btn login-btn" style="margin-left: 10px;">
+                            个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                        </a>
+                        <button id="logout-btn" class="btn login-btn">
+                            退出登录 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('rememberedUser');
+                    alert('已退出登录');
+                    window.location.reload();
+                });
+            }
+        }
+        checkLoginStatus();
+
+        $(document).ready(function () {
+            $('#nav a').on('mouseover', function () {
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $('#nav .slide2').css({ opacity: 1, left: position.left, width: width }).addClass('squeeze');
+            });
+            $('#nav a').on('mouseout', function () {
+                $('#nav .slide2').css({ opacity: 0 }).removeClass('squeeze');
+            });
+        });
+
+        // AI诗词库
+        const poems = {
+            '除草': '锄草乐，劳动最欢乐，一身汗水润心田，绿色家园在眼前。',
+            '打扫': '扫把舞，尘埃飞，清洁校园心欢喜，劳动最光荣。',
+            '搬运': '肩挑手拉，汗水闪闪，劳动者的力量，再轻也能抬起天。',
+            '浇水': '清水润万物，我的手指尖，生命在我心，绿色永无边。',
+            '整理': '一整一收，井井有条，劳动成就美空间，归纳才是大智慧。',
+            '疲': '虽然累，但心里甜，劳动最光荣，感受生活的深意。',
+            '快乐': '汗水滑落，笑声荡漾，劳动的快乐无可比，这才是真正的财富。'
+        };
+
+        // 生成诗句
+        document.getElementById('generate-poem').addEventListener('click', function () {
+            const mood = document.getElementById('mood-input').value.trim();
+            if (!mood) {
+                alert('请输入你的心情或劳动描述');
+                return;
+            }
+            let poem = '劳动最光荣，汗水最闪闪，一份付出一份收获，生活在劳动中绽放。';
+            for (let key in poems) {
+                if (mood.includes(key)) {
+                    poem = poems[key];
+                    break;
+                }
+            }
+            document.getElementById('poem-text').textContent = poem;
+            document.getElementById('poem-output').style.display = 'block';
+        });
+
+        // 照片上传
+        document.getElementById('photo-upload-btn').addEventListener('click', function () {
+            document.getElementById('photo-input').click();
+        });
+
+        document.getElementById('photo-input').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                document.getElementById('preview-img').src = ev.target.result;
+                document.getElementById('photo-preview').style.display = 'block';
+                generateTags();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function generateTags() {
+            const tags = ['园艺', '手工', '清洁', '维护', '创意', '服务'];
+            const selected = [tags[Math.floor(Math.random() * tags.length)], tags[Math.floor(Math.random() * tags.length)]];
+            let html = selected.map((tag, idx) => `
+                <span class="tag-item" style="background: #4a90e2; color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; display: inline-block;">
+                    ${tag} <i class="fas fa-edit" style="margin-left: 4px;"></i>
+                </span>
+            `).join('');
+            document.getElementById('tags-container').innerHTML = html;
+            document.getElementById('tags-output').style.display = 'block';
+        }
+
+        // 徽章库
+        const badgeList = [
+            '除草大师', '暖心助人', '匠心手作', '绿化卫士', '书籍守护者', '社区英雄',
+            '劳动先锋', '整洁卫士', '志愿之星', '创意达人'
+        ];
+
+        function initBadges() {
+            if (!localStorage.getItem('myBadges')) {
+                localStorage.setItem('myBadges', JSON.stringify([]));
+            }
+        }
+        initBadges();
+
+        function renderBadges() {
+            const badges = JSON.parse(localStorage.getItem('myBadges') || '[]');
+            document.getElementById('badge-count').textContent = badges.length;
+            let html = '';
+            for (let i = 0; i < 10; i++) {
+                const found = badges.includes(badgeList[i]);
+                html += `<div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background: ${found ? '#ffc107' : '#ddd'}; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: ${found ? '#333' : '#999'}; margin: 0 auto; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas ${found ? 'fa-star' : 'fa-question'}"></i>
+                    </div>
+                    <p style="font-size: 0.85rem; margin: 6px 0 0; color: #333;">${found ? badgeList[i] : '未获得'}</p>
+                </div>`;
+            }
+            document.getElementById('badge-wall').innerHTML = html;
+        }
+
+        document.getElementById('draw-badge').addEventListener('click', function () {
+            const badges = JSON.parse(localStorage.getItem('myBadges') || '[]');
+            let badge = badgeList[Math.floor(Math.random() * badgeList.length)];
+            if (!badges.includes(badge)) {
+                badges.push(badge);
+                localStorage.setItem('myBadges', JSON.stringify(badges));
+                document.getElementById('badge-name').textContent = badge;
+                document.getElementById('badge-notification').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('badge-notification').style.display = 'none';
+                }, 3000);
+                renderBadges();
+            } else {
+                alert('你已经获得过"' + badge + '"徽章了');
+            }
+        });
+
+        renderBadges();
+    </script>
+</body>
+</html>

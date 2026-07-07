@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>志愿实践 - 华理·劳动书院 | 智能文化劳动创新平台</title>
+    <link rel="stylesheet" href="main style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" type="image/png" href="ecust.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="volunteer-page">
+    <!-- 返回按钮 -->
+    <div style="position: fixed; top: 0; left: 0; z-index: 100; padding: 15px 20px;">
+        <button onclick="history.back()" 
+                style="width: 44px; height: 44px; border-radius: 50%; background: #667eea; border: none; 
+                        color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; 
+                        justify-content: center; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"
+                onmouseover="this.style.background='#764ba2'; this.style.transform='scale(1.1)'"
+                onmouseout="this.style.background='#667eea'; this.style.transform='scale(1)'"
+                title="返回上一页">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+    <!-- 顶部导航（统一不变） -->
+    <div class="time-display" role="status" aria-live="polite">
+        <span id="current-time"></span>
+    </div>
+    <div class="top-nav-container">
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告...">
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+        </div>
+        <a href="profile.html" class="btn login-btn" target="_blank">个人中心 <i class="fas fa-user"></i></a>
+        <a href="feedback.html" class="btn forum-btn" target="_blank">用户反馈 <i class="fas fa-comments"></i></a>
+    </div>
+
+    <h1><br>志愿实践</h1>
+    <div class="background"></div>
+    
+    <!-- 灰色块 -->
+    <h2 class="page-title">志愿服务项目</h2>
+
+    <!-- 导航栏（统一不变） -->
+    <ul id="nav">
+        <li class="slide2"></li>
+        <li><a href="main page.html">首页</a></li>
+        <li><a href="news.html" >劳创动态</a></li>
+        <li><a href="activity.html" >劳动活动</a></li>
+        <li><a href="volunteer.html" class="active"> >志愿实践</a></li>
+        <li><a href="notice.html" >通知公告</a></li>
+        <li><a href="major-recommendation.html" >专业推荐</a></li>
+        <li><a href="about.html" >关于我们</a></li>
+    </ul>
+
+    <!-- 差异化内容区（只改这里） -->
+    <div class="page-container">
+        
+        <!-- 【信息填充区1】志愿项目列表 -->
+        <div class="card">
+            <div class="card-header" style="padding-left: 1rem; margin-bottom: 1.5rem; font-size: 1.4rem; font-weight: 600;">
+                正在招募的志愿项目
+            </div>
+            <ul class="info-list">
+                <li>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-hand-holding-heart"></i> 图书馆图书整理志愿</span>
+                            <div>
+                                <span class="hour-tag">2小时/次</span>
+                                <button class="btn-signup" style="background:#388E3C; margin-left:1rem;">报名</button>
+                            </div>
+                        </div>
+                        <!-- 评分功能 -->
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">我的评分：</span>
+                        <div class="star-rating" data-activity="library-volunteer">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">平均评分：</span>
+                        <div class="average-star-rating" data-activity="library-volunteer">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="average-rating" data-activity="library-volunteer">0.0</span>
+                    </div>
+                </div>
+                            <!-- 评论功能 -->
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span style="font-weight: 600; color: #555;">评论：</span>
+                                    <button class="toggle-comments" data-activity="library-volunteer" style="padding: 0.3rem 0.8rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease;">显示评论</button>
+                                </div>
+                                <div class="comments-container" data-activity="library-volunteer" style="display: none; margin-left: 1.5rem;">
+                                    <div class="comments-list"></div>
+                                    <div style="margin-top: 1rem;">
+                                        <textarea class="comment-input" placeholder="写下你的评论..." style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px; resize: vertical;"></textarea>
+                                        <button class="submit-comment" data-activity="library-volunteer" style="margin-top: 0.5rem; padding: 0.3rem 1rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer;">提交评论</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-hand-holding-heart"></i> 社区敬老服务志愿</span>
+                            <div>
+                                <span class="hour-tag">3小时/次</span>
+                                <button class="btn-signup" style="background:#388E3C; margin-left:1rem;">报名</button>
+                            </div>
+                        </div>
+                        <!-- 评分功能 -->
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">我的评分：</span>
+                        <div class="star-rating" data-activity="community-volunteer">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">平均评分：</span>
+                        <div class="average-star-rating" data-activity="community-volunteer">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="average-rating" data-activity="community-volunteer">0.0</span>
+                    </div>
+                </div>
+                            <!-- 评论功能 -->
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span style="font-weight: 600; color: #555;">评论：</span>
+                                    <button class="toggle-comments" data-activity="community-volunteer" style="padding: 0.3rem 0.8rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease;">显示评论</button>
+                                </div>
+                                <div class="comments-container" data-activity="community-volunteer" style="display: none; margin-left: 1.5rem;">
+                                    <div class="comments-list"></div>
+                                    <div style="margin-top: 1rem;">
+                                        <textarea class="comment-input" placeholder="写下你的评论..." style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px; resize: vertical;"></textarea>
+                                        <button class="submit-comment" data-activity="community-volunteer" style="margin-top: 0.5rem; padding: 0.3rem 1rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer;">提交评论</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-hand-holding-heart"></i> 校园文明劝导志愿</span>
+                            <div>
+                                <span class="hour-tag">1小时/次</span>
+                                <button class="btn-signup" style="background:#388E3C; margin-left:1rem;">报名</button>
+                            </div>
+                        </div>
+                        <!-- 评分功能 -->
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">我的评分：</span>
+                        <div class="star-rating" data-activity="campus-volunteer">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: #555;">平均评分：</span>
+                        <div class="average-star-rating" data-activity="campus-volunteer">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="average-rating" data-activity="campus-volunteer">0.0</span>
+                    </div>
+                </div>
+                            <!-- 评论功能 -->
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span style="font-weight: 600; color: #555;">评论：</span>
+                                    <button class="toggle-comments" data-activity="campus-volunteer" style="padding: 0.3rem 0.8rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease;">显示评论</button>
+                                </div>
+                                <div class="comments-container" data-activity="campus-volunteer" style="display: none; margin-left: 1.5rem;">
+                                    <div class="comments-list"></div>
+                                    <div style="margin-top: 1rem;">
+                                        <textarea class="comment-input" placeholder="写下你的评论..." style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px; resize: vertical;"></textarea>
+                                        <button class="submit-comment" data-activity="campus-volunteer" style="margin-top: 0.5rem; padding: 0.3rem 1rem; background: #388E3C; color: white; border: none; border-radius: 4px; cursor: pointer;">提交评论</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 【信息填充区2】时长认证规则 -->
+        <div class="card" style="margin-top:2rem;">
+            <div class="card-header" style="padding-left: 1rem; margin-bottom: 1rem; font-size: 1.4rem; font-weight: 600;">
+                志愿时长认证规则
+            </div>
+            <p style="line-height: 1.6; margin-bottom: 1rem;">
+                【替换成真实内容】1. 参与志愿项目需提前报名，现场签到签退；2. 时长认证需提交《志愿服务记录表》，经负责人签字后交劳创中心；3. 每月5-10日集中审核认证，审核通过后计入第二课堂系统...
+            </p>
+        </div>
+    </div>
+
+    <!-- 统一的JS（不变） -->
+    <script>
+        const background=document.querySelector(".background")
+        document.addEventListener('scroll',() => {
+            const scrollY = window.scrollY
+            if(scrollY!== 0){
+                background.style.backgroundPosition = `calc(50% + ${scrollY}px) calc(50% + ${scrollY}px)`
+            }else{
+                background.style.backgroundPosition = ''
+            }
+        })
+    </script>
+    <script>
+        $(document).ready(function(){
+            $("#nav a").on("mouseover",function(){
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $("#nav .slide2").css({opacity:1,left:position.left,width:width}).addClass("squeeze");
+            });
+            $("#nav a").on("mouseout",function(){
+                $("#nav .slide2").css({opacity:0}).removeClass("squeeze");
+            });
+        });
+    </script>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+
+    <!-- 评分和评论功能 -->
+    <script>
+        $(document).ready(function() {
+            // 初始化评分和评论数据
+            function initData() {
+                if (!localStorage.getItem('ratings')) {
+                    localStorage.setItem('ratings', JSON.stringify({}));
+                }
+                if (!localStorage.getItem('comments')) {
+                    localStorage.setItem('comments', JSON.stringify({}));
+                }
+            }
+
+            // 加载评分
+            function loadRatings() {
+                const ratings = JSON.parse(localStorage.getItem('ratings')) || {};
+                // 获取当前用户ID
+                const currentUser = localStorage.getItem('currentUser');
+                let userId = 'anonymous';
+                if (currentUser) {
+                    const user = JSON.parse(currentUser);
+                    userId = user.username; // 使用用户名作为用户ID
+                }
+                
+                $('.star-rating').each(function() {
+                    const activity = $(this).data('activity');
+                    if (ratings[activity]) {
+                        const averageRating = ratings[activity].average;
+                        const userRating = ratings[activity].userRatings[userId];
+                        
+                        // 更新平均评分文本
+                        $(`.average-rating[data-activity="${activity}"]`).text(averageRating.toFixed(1));
+                        
+                        // 更新个人评分星星
+                        if (userRating) {
+                            $(this).find('i').each(function() {
+                                const rating = parseInt($(this).data('rating'));
+                                if (rating <= userRating) {
+                                    $(this).css('color', '#FFD700');
+                                } else {
+                                    $(this).css('color', '#ccc');
+                                }
+                            });
+                        } else {
+                            // 如果用户未评分，显示灰色星星
+                            $(this).find('i').each(function() {
+                                $(this).css('color', '#ccc');
+                            });
+                        }
+                        
+                        // 更新平均评分星星
+                        updateAverageStars(activity, averageRating);
+                    } else {
+                        // 如果没有评分数据，显示灰色星星
+                        $(this).find('i').each(function() {
+                            $(this).css('color', '#ccc');
+                        });
+                        
+                        // 初始化平均评分星星
+                        updateAverageStars($(this).data('activity'), 0);
+                    }
+                });
+            }
+            
+            // 更新平均评分星星显示
+            function updateAverageStars(activity, averageRating) {
+                const averageStars = $(`.average-star-rating[data-activity="${activity}"]`);
+                if (averageStars.length > 0) {
+                    averageStars.find('i').each(function(index) {
+                        if (index < Math.floor(averageRating)) {
+                            // 整星
+                            $(this).css('color', '#FFD700');
+                        } else if (index < averageRating) {
+                            // 半星
+                            $(this).css('color', '#FFD700');
+                            // 这里可以添加半星效果，但为了简化，我们使用整星
+                        } else {
+                            // 空星
+                            $(this).css('color', '#ccc');
+                        }
+                    });
+                }
+            }
+
+            // 加载评论
+            function loadComments() {
+                const comments = JSON.parse(localStorage.getItem('comments')) || {};
+                $('.comments-list').each(function() {
+                    const activity = $(this).closest('.comments-container').data('activity');
+                    $(this).empty();
+                    if (comments[activity] && comments[activity].length > 0) {
+                        comments[activity].forEach(comment => {
+                            $(this).append(`
+                                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background: #f9f9f9; border-radius: 4px;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">${comment.nickname}</div>
+                                    <div>${comment.content}</div>
+                                </div>
+                            `);
+                        });
+                    } else {
+                        $(this).append('<div style="color: #999; font-style: italic;">暂无评论</div>');
+                    }
+                });
+            }
+
+            // 打星功能
+            $('.star-rating').on('click', 'i', function() {
+                const activity = $(this).closest('.star-rating').data('activity');
+                const rating = parseInt($(this).data('rating'));
+                const ratings = JSON.parse(localStorage.getItem('ratings')) || {};
+                
+                if (!ratings[activity]) {
+                    ratings[activity] = {
+                        total: 0,
+                        count: 0,
+                        average: 0,
+                        userRatings: {} // 存储所有用户的评分
+                    };
+                }
+                
+                // 获取当前用户ID
+                const currentUser = localStorage.getItem('currentUser');
+                let userId = 'anonymous';
+                if (currentUser) {
+                    const user = JSON.parse(currentUser);
+                    userId = user.username; // 使用用户名作为用户ID
+                }
+                
+                // 检查用户是否已经评分
+                if (ratings[activity].userRatings[userId]) {
+                    // 如果用户已经评分，先减去旧评分
+                    const oldRating = ratings[activity].userRatings[userId];
+                    ratings[activity].total -= oldRating;
+                    ratings[activity].count -= 1;
+                }
+                
+                // 更新用户评分
+                ratings[activity].userRatings[userId] = rating;
+                ratings[activity].total += rating;
+                ratings[activity].count += 1;
+                ratings[activity].average = ratings[activity].total / ratings[activity].count;
+                
+                localStorage.setItem('ratings', JSON.stringify(ratings));
+                
+                // 更新个人评分星星显示
+                $(this).closest('.star-rating').find('i').each(function() {
+                    const starRating = parseInt($(this).data('rating'));
+                    if (starRating <= rating) {
+                        $(this).css('color', '#FFD700');
+                    } else {
+                        $(this).css('color', '#ccc');
+                    }
+                });
+                
+                // 更新平均评分文本
+                $(`.average-rating[data-activity="${activity}"]`).text(ratings[activity].average.toFixed(1));
+                
+                // 更新平均评分星星显示
+                updateAverageStars(activity, ratings[activity].average);
+            });
+
+            // 评论显示/隐藏
+            $('.toggle-comments').on('click', function() {
+                const activity = $(this).data('activity');
+                const container = $(`.comments-container[data-activity="${activity}"]`);
+                if (container.is(':visible')) {
+                    container.hide();
+                    $(this).text('显示评论').css({"background": "#388E3C"});
+                } else {
+                    container.show();
+                    $(this).text('隐藏评论').css({"background": "#d32f2f"});
+                }
+            });
+
+            // 提交评论
+            $('.submit-comment').on('click', function() {
+                const activity = $(this).data('activity');
+                const input = $(`.comments-container[data-activity="${activity}"] .comment-input`);
+                const content = input.val().trim();
+                
+                if (!content) {
+                    alert('请输入评论内容');
+                    return;
+                }
+                
+                // 获取用户昵称
+                const currentUser = localStorage.getItem('currentUser');
+                let nickname = '匿名用户';
+                if (currentUser) {
+                    const user = JSON.parse(currentUser);
+                    nickname = user.nickname || user.username;
+                }
+                
+                // 保存评论
+                const comments = JSON.parse(localStorage.getItem('comments')) || {};
+                if (!comments[activity]) {
+                    comments[activity] = [];
+                }
+                comments[activity].push({
+                    nickname: nickname,
+                    content: content,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('comments', JSON.stringify(comments));
+                
+                // 清空输入框
+                input.val('');
+                
+                // 重新加载评论
+                loadComments();
+            });
+
+            // 初始化
+            initData();
+            loadRatings();
+            loadComments();
+        });
+    </script>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>

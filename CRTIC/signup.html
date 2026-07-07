@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册界面</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="wrapper">
+
+        <form id="registerForm">
+            <h2>注册</h2>
+
+             <div class="inputBox">
+                <span class="icon"></span>
+                <input type="text" id="username" placeholder="" required>
+                <label>账号</label>  
+            </div>
+            <div class="inputBox">
+                <span class="icon"></span>
+                <input type="text" id="nickname" placeholder="" required>
+                <label>昵称</label>  
+            </div>
+            <div class="inputBox">
+                <span class="icon"></span>
+                <input type="email" id="email" placeholder="" required>
+                <label>邮箱</label>  
+            </div>
+            <div class="inputBox">
+                <span class="icon"></span>
+                <input type="password" id="password" placeholder="" required>
+                <label>密码</label>  
+            </div>
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" id="agree">
+                    我同意所有<a href="clause.html">条款</a>
+                </label>
+            </div>
+            <button type="submit">注册</button>
+            <div class="register-link">
+                <p>已经有账号？
+                <a href="main register.html">去登陆</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const nickname = document.getElementById('nickname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const agree = document.getElementById('agree').checked;
+            
+            if (!agree) {
+                alert('请同意所有条款');
+                return;
+            }
+            
+            // 简单的密码加密
+            function hashPassword(password) {
+                let hash = 0;
+                for (let i = 0; i < password.length; i++) {
+                    const char = password.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString();
+            }
+            
+            // 获取现有用户数据
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // 检查账号是否已存在
+            const existingUser = users.find(user => user.username === username || user.email === email);
+            if (existingUser) {
+                alert('账号或邮箱已存在');
+                return;
+            }
+            
+            // 创建新用户
+            const newUser = {
+                id: Date.now().toString(),
+                username: username,
+                nickname: nickname,
+                email: email,
+                password: hashPassword(password),
+                createdAt: new Date().toISOString()
+            };
+            
+            // 添加新用户到数组
+            users.push(newUser);
+            
+            // 保存到localStorage
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('注册成功！请登录');
+            window.location.href = 'main register.html';
+        });
+    </script>
+</body>
+</html>

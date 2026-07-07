@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="劳动万象 - 华理·劳动书院" />
+    <title>劳动万象 · 华理劳动书院</title>
+    <link rel="stylesheet" href="main style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+</head>
+
+<body class="news-page stories-page">
+    <header>
+        <div class="top-nav-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告..." aria-label="搜索" />
+                <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div id="user-status">
+                <a href="profile.html" class="btn login-btn" target="_blank" aria-label="个人中心">
+                    个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <a href="feedback.html" class="btn forum-btn" aria-label="用户反馈">
+                用户反馈 <i class="fas fa-comments" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="time-display" role="status" aria-live="polite">
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <h1>劳动万象</h1>
+            <h2 class="subtitle">劳动故事·精彩呈现</h2>
+
+            <nav>
+                <ul id="nav">
+                    <li class="slide2"></li>
+                    <li><a href="main page.html">首页</a></li>
+                    <li><a href="sports.html">跃动</a></li>
+                    <li><a href="service.html">力行</a></li>
+                    <li><a href="smart.html">智创</a></li>
+                    <li><a href="art.html">艺境</a></li>
+                    <li><a href="me.html" class="active">我域</a></li>
+                </ul>
+            </nav>
+
+            <div id="stories-list"></div>
+
+            <!-- 热度排行 -->
+            <aside style="margin-top: 2rem; padding: 1.5rem; background: #f9f9f9; border-radius: 12px;">
+                <h3 style="margin-top: 0;">热度排行</h3>
+                <div id="trending"></div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                userStatus.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: white; font-size: 14px;">欢迎，${user.nickname}</span>
+                        <a href="profile.html" class="btn login-btn" style="margin-left: 10px;">
+                            个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                        </a>
+                        <button id="logout-btn" class="btn login-btn">
+                            退出登录 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('rememberedUser');
+                    alert('已退出登录');
+                    window.location.reload();
+                });
+            }
+        }
+        checkLoginStatus();
+
+        $(document).ready(function () {
+            $('#nav a').on('mouseover', function () {
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $('#nav .slide2').css({ opacity: 1, left: position.left, width: width }).addClass('squeeze');
+            });
+            $('#nav a').on('mouseout', function () {
+                $('#nav .slide2').css({ opacity: 0 }).removeClass('squeeze');
+            });
+        });
+
+        const stories = [
+            { id: 'story-1', title: '非遗草木染体验：把春天染进方巾里', date: '2025-05-10', content: '同学们亲身参与草木染项目，用天然植物萃取色素，手工染布。每个人都创作了独特的方巾，亲身体验到劳动与艺术的完美融合。' },
+            { id: 'story-2', title: '校园绿化师傅老李：14年如一日', date: '2025-05-08', content: '校园绿化师傅老李已在华理服务14年。他精心打理每一处绿地，认为"校园就是第二个家"。他的敬业精神激励着每一位学生。' },
+            { id: 'story-3', title: '我们的劳动成果展：从菜园到餐桌', date: '2025-05-05', content: '校园菜园的番茄、黄瓜、豆类今年大丰收！从播种、浇水、除草到收获，同学们全程参与。食堂还用我们的劳动成果为全校师生烹饪菜肴。' },
+            { id: 'story-4', title: '校友创业故事：从劳动实践到创新工坊', date: '2025-04-30', content: '2020届校友张鹏，曾在校参与多项劳动实践。如今他创办了一家手工艺品公司，将劳动精神融入商业实践，带动100多名员工。' }
+        ];
+
+        // 初始化评分和评论数据
+        function initData() {
+            if (!localStorage.getItem('storyLikes')) {
+                localStorage.setItem('storyLikes', JSON.stringify({}));
+            }
+            if (!localStorage.getItem('storyComments')) {
+                localStorage.setItem('storyComments', JSON.stringify({}));
+            }
+            if (!localStorage.getItem('storyRatings')) {
+                localStorage.setItem('storyRatings', JSON.stringify({}));
+            }
+        }
+        initData();
+
+        // 渲染故事卡片
+        function renderStories() {
+            const html = stories.map(story => `
+                <div class="card">
+                    <h3>${story.title}</h3>
+                    <p style="color: #999; font-size: 0.9rem;"><i class="fas fa-calendar"></i> ${story.date}</p>
+                    <p>${story.content}</p>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                        <button class="like-btn" data-story="${story.id}" style="flex: 1; min-width: 120px; padding: 8px; background: #f0f0f0; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s;">
+                            <i class="fas fa-thumbs-up"></i> <span class="like-count">0</span> 点赞
+                        </button>
+                        <button class="toggle-comments" data-story="${story.id}" style="flex: 1; min-width: 120px; padding: 8px; background: #f0f0f0; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s;">
+                            <i class="fas fa-comments"></i> 评论
+                        </button>
+                        <button class="toggle-rating" data-story="${story.id}" style="flex: 1; min-width: 120px; padding: 8px; background: #f0f0f0; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s;">
+                            <i class="fas fa-star"></i> 评分
+                        </button>
+                    </div>
+
+                    <!-- 评分 -->
+                    <div class="rating-section" data-story="${story.id}" style="display: none; margin-top: 1rem; padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+                        <p style="margin: 0 0 0.5rem; font-weight: 600;">我的评分：</p>
+                        <div class="star-rating" data-story="${story.id}" style="display: flex; gap: 5px;">
+                            <i class="fas fa-star" data-rating="1" style="cursor: pointer; color: #ddd; font-size: 1.5rem;"></i>
+                            <i class="fas fa-star" data-rating="2" style="cursor: pointer; color: #ddd; font-size: 1.5rem;"></i>
+                            <i class="fas fa-star" data-rating="3" style="cursor: pointer; color: #ddd; font-size: 1.5rem;"></i>
+                            <i class="fas fa-star" data-rating="4" style="cursor: pointer; color: #ddd; font-size: 1.5rem;"></i>
+                            <i class="fas fa-star" data-rating="5" style="cursor: pointer; color: #ddd; font-size: 1.5rem;"></i>
+                        </div>
+                        <p style="margin: 0.5rem 0 0; color: #999; font-size: 0.9rem;">平均评分：<span class="avg-rating">0.0</span>/5.0</p>
+                    </div>
+
+                    <!-- 评论 -->
+                    <div class="comments-section" data-story="${story.id}" style="display: none; margin-top: 1rem; padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+                        <div class="comments-list" style="margin-bottom: 1rem;"></div>
+                        <textarea placeholder="写下你的评论..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                        <button class="submit-comment" data-story="${story.id}" style="margin-top: 8px; padding: 8px 16px; background: #4a90e2; color: white; border: none; border-radius: 4px; cursor: pointer;">提交评论</button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('stories-list').innerHTML = html;
+            updateTrending();
+        }
+
+        // 点赞
+        $(document).on('click', '.like-btn', function () {
+            const storyId = $(this).data('story');
+            const likes = JSON.parse(localStorage.getItem('storyLikes') || '{}');
+            likes[storyId] = (likes[storyId] || 0) + 1;
+            localStorage.setItem('storyLikes', JSON.stringify(likes));
+            $(this).find('.like-count').text(likes[storyId]);
+            updateTrending();
+        });
+
+        // 评分切换
+        $(document).on('click', '.toggle-rating', function () {
+            const storyId = $(this).data('story');
+            const section = $(`.rating-section[data-story="${storyId}"]`);
+            section.slideToggle();
+        });
+
+        // 评分处理
+        $(document).on('click', '.star-rating i', function () {
+            const rating = $(this).data('rating');
+            const storyId = $(this).closest('.star-rating').data('story');
+            const ratings = JSON.parse(localStorage.getItem('storyRatings') || '{}');
+            if (!ratings[storyId]) ratings[storyId] = [];
+            ratings[storyId].push(rating);
+            localStorage.setItem('storyRatings', JSON.stringify(ratings));
+            const avg = (ratings[storyId].reduce((a, b) => a + b, 0) / ratings[storyId].length).toFixed(1);
+            $(`.rating-section[data-story="${storyId}"] .avg-rating`).text(avg);
+            alert(`评分成功！平均评分：${avg}`);
+        });
+
+        // 评论切换
+        $(document).on('click', '.toggle-comments', function () {
+            const storyId = $(this).data('story');
+            const section = $(`.comments-section[data-story="${storyId}"]`);
+            section.slideToggle();
+        });
+
+        // 提交评论
+        $(document).on('click', '.submit-comment', function () {
+            const storyId = $(this).data('story');
+            const content = $(this).prev('textarea').val().trim();
+            if (!content) {
+                alert('评论不能为空');
+                return;
+            }
+            const comments = JSON.parse(localStorage.getItem('storyComments') || '{}');
+            if (!comments[storyId]) comments[storyId] = [];
+            comments[storyId].push(content);
+            localStorage.setItem('storyComments', JSON.stringify(comments));
+            $(this).prev('textarea').val('');
+            renderComments(storyId);
+            alert('评论成功！');
+        });
+
+        function renderComments(storyId) {
+            const comments = JSON.parse(localStorage.getItem('storyComments') || '{}');
+            const list = $(`.comments-section[data-story="${storyId}"] .comments-list`);
+            const items = (comments[storyId] || []).map(c => `<p style="margin: 8px 0; padding: 8px; background: white; border-radius: 4px; border-left: 3px solid #4a90e2;">💬 ${c}</p>`).join('');
+            list.html(items || '<p style="color: #999;">暂无评论</p>');
+        }
+
+        function updateTrending() {
+            const likes = JSON.parse(localStorage.getItem('storyLikes') || '{}');
+            const sorted = stories.sort((a, b) => (likes[b.id] || 0) - (likes[a.id] || 0));
+            const html = sorted.map((s, idx) => `
+                <p style="margin: 8px 0; padding: 8px; background: white; border-radius: 4px;">
+                    <span style="display: inline-block; width: 24px; text-align: center; color: #4a90e2; font-weight: 600;">${idx + 1}.</span>
+                    <strong>${s.title}</strong> <span style="color: #e74c3c; font-weight: 600;">❤️ ${likes[s.id] || 0}</span>
+                </p>
+            `).join('');
+            document.getElementById('trending').innerHTML = html;
+        }
+
+        renderStories();
+    </script>
+</body>
+</html>

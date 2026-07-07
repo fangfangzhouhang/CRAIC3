@@ -1,0 +1,676 @@
+﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="华理·万象 - 六维文化，智创未来 —— 你的校园文化元宇宙" />
+    <title>华理·万象 - 校园文化元宇宙</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg-color: #111d2e;
+            --panel-bg: rgba(12, 24, 44, 0.75);
+            --panel-glow: rgba(118, 199, 255, 0.16);
+            --card-bg: rgba(14, 26, 42, 0.88);
+            --text-main: #eef7ff;
+            --text-muted: #a9c4dd;
+            --accent: #76c7ff;
+            --accent-strong: #b7e3ff;
+            --border-soft: rgba(168, 210, 245, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            background: #1a1612;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+        }
+
+        .background-layer,
+        .background-mask {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        .background-layer {
+            background: radial-gradient(circle at top left, rgba(118, 199, 255, 0.14), transparent 35%),
+                        radial-gradient(circle at 80% 15%, rgba(102, 175, 255, 0.11), transparent 20%),
+                        url('library.jpg') center / cover no-repeat;
+            filter: brightness(0.92) saturate(1.05);
+            transform: scale(1.02);
+            animation: backgroundFloat 24s ease-in-out infinite;
+        }
+
+        .background-mask {
+            background: linear-gradient(180deg, rgba(26, 22, 18, 0.25), rgba(26, 22, 18, 0.08));
+        }
+
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+
+        header.topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            width: 100%;
+            backdrop-filter: blur(14px);
+            background: rgba(26, 22, 18, 0.65);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .brand::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #7fdbff 0%, rgba(127, 219, 255, 0.2) 70%);
+            box-shadow: 0 0 22px rgba(127, 219, 255, 0.45);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 6px 10px;
+            overflow: hidden;
+        }
+
+        .search-form input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            padding: 8px 6px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .search-form button {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            cursor: pointer;
+            padding: 6px;
+            font-size: 1rem;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .topbar .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .topbar .btn:hover {
+            transform: translateY(-1px);
+            background: rgba(118, 199, 255, 0.12);
+            box-shadow: 0 12px 24px rgba(4, 25, 60, 0.3);
+        }
+
+        .topbar .time {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 24px 60px;
+        }
+
+        .hero {
+            position: relative;
+            padding: 70px 0 40px;
+            overflow: hidden;
+        }
+
+        .main-nav {
+            position: relative;
+            margin: 0 auto 32px;
+            width: min(100%, 960px);
+            border-radius: 999px;
+            background: rgba(30, 26, 22, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .main-nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 10px 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav li {
+            position: relative;
+        }
+
+        .main-nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #e6f7ff;
+        }
+
+        .main-nav .indicator {
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 96px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(232, 200, 144, 0.95), rgba(255, 216, 160, 0.8));
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s ease;
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            padding: 20px 12px 0;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .ecust-letters {
+            display: inline-flex;
+            gap: 14px;
+            margin-bottom: 22px;
+            filter: drop-shadow(0 0 18px rgba(232, 200, 144, 0.45));
+            opacity: 0.92;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ecust-letters span {
+            display: inline-flex;
+            width: 56px;
+            height: 72px;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: transparent;
+            text-shadow: 0 0 14px rgba(255, 216, 160, 0.78);
+            background: linear-gradient(135deg, rgba(255, 240, 200, 0.95), rgba(232, 200, 144, 0.55));
+            -webkit-background-clip: text;
+            animation: floatText 5s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.15s);
+        }
+
+        .hero-copy h1 {
+            margin: 0 auto 16px;
+            font-size: clamp(2.8rem, 5vw, 3.8rem);
+            line-height: 1.05;
+            max-width: 760px;
+            font-weight: 800;
+            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero-copy p {
+            margin: 0 auto;
+            max-width: 640px;
+            font-size: 1.06rem;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            line-height: 1.85;
+        }
+
+        .hero-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-decor svg {
+            width: min(740px, 100%);
+            opacity: 0.22;
+            animation: rotateSlow 28s linear infinite;
+        }
+        .hero-decor path {
+            stroke: rgba(137, 213, 255, 0.18);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 54px;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 220px;
+            padding: 28px 24px;
+            border-radius: 24px;
+            background: rgba(30, 26, 22, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at top left, rgba(255, 220, 180, 0.12), transparent 30%),
+                        radial-gradient(circle at bottom right, rgba(255, 200, 140, 0.08), transparent 25%);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(118, 199, 255, 0.35);
+            box-shadow: 0 24px 52px rgba(6, 28, 62, 0.34);
+            background: rgba(18, 32, 56, 0.94);
+        }
+
+        .card:hover .card-icon {
+            transform: translateY(-2px) rotate(-3deg);
+            box-shadow: 0 0 28px rgba(255, 220, 180, 0.35);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e8c890;
+            font-size: 1.6rem;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .card-desc {
+            margin: 0;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 0.92rem;
+            padding: 24px 16px 12px;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: scale(1.02) translateY(0); }
+            50% { transform: scale(1.04) translateY(-16px); }
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); opacity: 0.9; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 980px) {
+            .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ecust-letters span { width: 48px; height: 62px; font-size: 2.4rem; }
+        }
+
+        @media (max-width: 700px) {
+            .topbar-inner { flex-direction: column; align-items: stretch; }
+            .topbar-left, .topbar-right { width: 100%; justify-content: space-between; }
+            .search-form { min-width: 100%; }
+            .main-nav ul { gap: 8px; padding: 10px; }
+            .main-nav a { padding: 10px 14px; font-size: 0.88rem; }
+            .hero-copy h1 { font-size: 2.5rem; }
+            .ecust-letters { gap: 10px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .card { min-height: 190px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-layer"></div>
+    <div class="background-mask"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <div class="brand">华理·万象</div>
+                <div class="time" id="current-time">加载中…</div>
+            </div>
+            <div class="topbar-right">
+                <form class="search-form" onsubmit="event.preventDefault();">
+                    <input id="search-input" type="search" placeholder="搜索文化故事、活动、通知…" aria-label="搜索" />
+                    <button type="submit" aria-label="搜索"><i class="fas fa-search"></i></button>
+                </form>
+                <div id="user-status" class="user-status">
+                    <a href="profile.html" class="btn">个人中心 <i class="fas fa-user"></i></a>
+                </div>
+                <a href="feedback.html" class="btn">用户反馈 <i class="fas fa-comments"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <nav class="main-nav" aria-label="主导航">
+            <ul id="main-nav-list">
+                <li><a href="main page.html" class="active">万象</a></li>
+                <li><a href="sports.html">跃动</a></li>
+                <li><a href="art.html">艺境</a></li>
+                <li><a href="service.html">力行</a></li>
+                <li><a href="smart.html">智创</a></li>
+                <li><a href="me.html">我域</a></li>
+            </ul>
+            <div class="indicator" id="nav-indicator"></div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="ecust-letters" aria-hidden="true">
+                <span style="--delay:0">E</span>
+                <span style="--delay:1">C</span>
+                <span style="--delay:2">U</span>
+                <span style="--delay:3">S</span>
+                <span style="--delay:4">T</span>
+            </div>
+            <div class="hero-copy">
+                <h1>华理·万象</h1>
+                <p>六维文化，智创未来 —— 你的校园文化元宇宙</p>
+            </div>
+            <div class="hero-decor" aria-hidden="true">
+                <svg viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M20 180 C150 230 300 60 420 120 S680 100 820 150" fill="none" stroke="rgba(126, 240, 255, 0.16)" stroke-width="2" />
+                    <path d="M10 120 C160 70 310 190 430 150 S690 170 860 90" fill="none" stroke="rgba(113, 212, 255, 0.12)" stroke-width="1.6" />
+                </svg>
+            </div>
+        </div>
+
+        <section class="card-grid" aria-label="六大文化模块">
+            <article class="card" data-link="sports.html">
+                <div class="card-icon"><i class="fas fa-volleyball-ball" aria-hidden="true"></i></div>
+                <h3 class="card-title">体育运动</h3>
+                <p class="card-desc">跃动华理，活力校园；体育与健身在这里成为万象的一部分。</p>
+            </article>
+            <article class="card" data-link="art.html">
+                <div class="card-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
+                <h3 class="card-title">艺术文化</h3>
+                <p class="card-desc">艺境融合，创意绽放；沉浸式艺术与校园文化共鸣。</p>
+            </article>
+            <article class="card" data-link="service.html">
+                <div class="card-icon"><i class="fas fa-hands-helping" aria-hidden="true"></i></div>
+                <h3 class="card-title">劳动公益</h3>
+                <p class="card-desc">力行担当，温暖校园；公益实践让责任与美好同行。</p>
+            </article>
+            <article class="card" data-link="smart.html">
+                <div class="card-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+                <h3 class="card-title">学术科技</h3>
+                <p class="card-desc">智创未来，科技赋能；学术力量在万象中点亮创新星火。</p>
+            </article>
+            <article class="card" data-link="profile.html">
+                <div class="card-icon"><i class="fas fa-user-circle" aria-hidden="true"></i></div>
+                <h3 class="card-title">个人成长</h3>
+                <p class="card-desc">我域深耕，成长不断；个人故事与校园生态在此交汇。</p>
+            </article>
+            <article class="card" data-link="culture.html">
+                <div class="card-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                <h3 class="card-title">校园万象</h3>
+                <p class="card-desc">万象汇聚，华理视野；探索校园文化的每一处动感与细节。</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 华理·万象 版权所有 · 联系方式：ecust@example.com
+    </footer>
+
+    <script>
+        const timeElement = document.getElementById('current-time');
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+        const particleCount = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function randomBetween(min, max) {
+            return min + Math.random() * (max - min);
+        }
+
+        function createParticles() {
+            particles.length = 0;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: randomBetween(0, canvas.width),
+                    y: randomBetween(0, canvas.height),
+                    radius: randomBetween(24, 72),
+                    alpha: randomBetween(0.08, 0.22),
+                    vx: randomBetween(-0.08, 0.08),
+                    vy: randomBetween(-0.04, 0.04),
+                    phase: randomBetween(0, Math.PI * 2)
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.006;
+                if (p.x < -100) p.x = canvas.width + 100;
+                if (p.x > canvas.width + 100) p.x = -100;
+                if (p.y < -100) p.y = canvas.height + 100;
+                if (p.y > canvas.height + 100) p.y = -100;
+                const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+                glow.addColorStop(0, `rgba(131, 206, 255, ${p.alpha + 0.08 * Math.sin(p.phase)})`);
+                glow.addColorStop(0.35, `rgba(131, 206, 255, ${p.alpha * 0.4})`);
+                glow.addColorStop(1, 'rgba(131, 206, 255, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(p.x - p.radius, p.y - p.radius, p.radius * 2, p.radius * 2);
+            });
+            requestAnimationFrame(drawParticles);
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const formatted = now.toLocaleTimeString('zh-CN', options);
+            timeElement.textContent = formatted;
+        }
+
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    userStatus.innerHTML = `
+                        <span>欢迎，${user.nickname || user.username || '用户'}</span>
+                        <a href="profile.html" class="btn">个人中心 <i class="fas fa-user"></i></a>
+                        <button id="logout-btn" class="btn">退出登录 <i class="fas fa-sign-out-alt"></i></button>
+                    `;
+                    document.getElementById('logout-btn').addEventListener('click', function (e) {
+                        e.preventDefault();
+                        localStorage.removeItem('currentUser');
+                        localStorage.removeItem('rememberedUser');
+                        window.location.reload();
+                    });
+                } catch (err) {
+                    console.warn('登录状态解析失败', err);
+                }
+            }
+        }
+
+        function initNavIndicator() {
+            const nav = document.querySelector('#main-nav-list');
+            const indicator = document.getElementById('nav-indicator');
+            const active = nav.querySelector('a.active');
+            if (!active) return;
+            const rect = active.getBoundingClientRect();
+            const navRect = nav.getBoundingClientRect();
+            indicator.style.width = `${rect.width}px`;
+            indicator.style.transform = `translateX(${rect.left - navRect.left}px)`;
+
+            nav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    const targetRect = link.getBoundingClientRect();
+                    indicator.style.width = `${targetRect.width}px`;
+                    indicator.style.transform = `translateX(${targetRect.left - navRect.left}px)`;
+                });
+                link.addEventListener('mouseleave', () => {
+                    const rect2 = active.getBoundingClientRect();
+                    indicator.style.width = `${rect2.width}px`;
+                    indicator.style.transform = `translateX(${rect2.left - navRect.left}px)`;
+                });
+            });
+        }
+
+        function initCards() {
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const link = card.dataset.link;
+                    if (link) location.href = link;
+                });
+            });
+        }
+
+        function initScrollParallax() {
+            const bg = document.querySelector('.background-layer');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                bg.style.transform = `scale(1.02) translateY(${scrollY * 0.12}px)`;
+            });
+        }
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            createParticles();
+            drawParticles();
+            updateTime();
+            setInterval(updateTime, 1000);
+            checkLoginStatus();
+            initNavIndicator();
+            initCards();
+            initScrollParallax();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+            initNavIndicator();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华理·劳动书院｜文化源流｜3D虚拟劳动文化长廊</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --panel: rgba(255, 252, 245, 0.92);
+      --panel-border: rgba(118, 86, 51, 0.18);
+      --primary: #8c5a2b;
+      --primary-dark: #5e3a1c;
+      --text: #2c241c;
+      --muted: #6c5c4d;
+      --shadow: 0 18px 50px rgba(92, 66, 41, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top, rgba(255, 245, 230, 0.95), rgba(246, 241, 231, 1) 40%, rgba(235, 228, 215, 1) 100%);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .page-header {
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,248,238,0.92));
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(140, 90, 43, 0.1);
+      color: var(--primary-dark);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+    }
+
+    .desc {
+      margin: 10px 0 0;
+      max-width: 900px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .section-card {
+      position: relative;
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.84), rgba(251,247,239,0.92));
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid rgba(118, 86, 51, 0.12);
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+
+    .section-title .hint {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .three-wrap {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.35), rgba(255,255,255,0.02) 50%),
+        linear-gradient(180deg, #e8f1f7 0%, #dfe7ec 30%, #f0e3cc 100%);
+    }
+
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #three-canvas:active { cursor: grabbing; }
+
+    .loading-mask {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(251, 247, 239, 0.82), rgba(251, 247, 239, 0.24));
+      color: var(--primary-dark);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      z-index: 3;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .loading-mask.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(118, 86, 51, 0.18);
+      box-shadow: 0 12px 32px rgba(82, 55, 26, 0.08);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(140, 90, 43, 0.22);
+      border-top-color: var(--primary);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toolbar-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 0 6px 2px;
+    }
+
+    .timeline-placeholder {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.72);
+      border: 1px dashed rgba(118, 86, 51, 0.18);
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(17, 12, 8, 0.52);
+      z-index: 9999;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: min(520px, 100%);
+      border-radius: 22px;
+      background: rgba(255, 252, 246, 0.97);
+      border: 1px solid rgba(118, 86, 51, 0.18);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+      overflow: hidden;
+      transform: translateY(8px) scale(0.98);
+      animation: popIn 0.22s ease forwards;
+    }
+
+    @keyframes popIn {
+      to { transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      padding: 18px 20px 14px;
+      background: linear-gradient(135deg, rgba(233, 213, 177, 0.6), rgba(255, 248, 239, 1));
+      border-bottom: 1px solid rgba(118, 86, 51, 0.12);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary-dark);
+    }
+
+    .modal-body {
+      padding: 18px 20px 20px;
+      color: #3b3026;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 20px 20px;
+    }
+
+    .close-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--primary), #a56c35);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(140, 90, 43, 0.24);
+    }
+
+    .close-btn:hover { filter: brightness(1.04); }
+
+    .tip-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 252, 246, 0.78);
+      border: 1px solid rgba(118, 86, 51, 0.12);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      backdrop-filter: blur(6px);
+    }
+
+    @media (max-width: 768px) {
+      .page { width: min(100vw - 20px, 1200px); padding-top: 12px; }
+      .three-wrap { height: 500px; }
+      .section-card { padding: 12px; }
+      .section-title { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@latest/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <section class="page-header">
+      <div class="kicker">华理·劳动书院 · 文化源流</div>
+      <h1>3D虚拟劳动文化长廊</h1>
+      <p class="desc">
+        通过 Three.js 构建一个可交互的沉浸式长廊，将《考工记》、传统农具、节气意象与非遗工艺融入同一空间。
+        用户可用鼠标围绕场景观察，并点击展品查看文字说明。
+      </p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <h2>劳动文化漫游</h2>
+        <div class="hint">拖拽旋转 · 滚轮缩放 · 点击展品查看介绍</div>
+      </div>
+
+      <div class="three-wrap" id="three-area">
+        <div class="loading-mask" id="loadingMask">
+          <div class="loading-box"><span class="spinner"></span><span>加载中…</span></div>
+        </div>
+        <canvas id="three-canvas"></canvas>
+        <div class="tip-badge">提示：将鼠标移动到展品上方，点击即可打开信息框。</div>
+      </div>
+
+      <div class="toolbar-note">
+        该区块可直接嵌入 culture.html 的“文化源流”模块中，保留原有时间轴与节气卡片内容不变。
+      </div>
+    </section>
+
+    <section class="timeline-placeholder">
+      <strong>文化源流时间轴（示意占位）</strong><br />
+      这里可继续放置原页面已有的时间轴、节气卡片与图文介绍。为了演示独立性，本文件保留一个简化占位区块，实际接入时只需将本 3D 模块插入到你现有页面相应位置即可。
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">展品名称</h3>
+      </div>
+      <div class="modal-body" id="modalBody">展品介绍</div>
+      <div class="modal-actions">
+        <button class="close-btn" id="closeModalBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const canvas = document.getElementById('three-canvas');
+    const area = document.getElementById('three-area');
+    const loadingMask = document.getElementById('loadingMask');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0xe7ded0, 18, 65);
+
+    const camera = new THREE.PerspectiveCamera(45, area.clientWidth / area.clientHeight, 0.1, 200);
+    camera.position.set(0, 5.2, 16);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(area.clientWidth, area.clientHeight, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 3.3, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minPolarAngle = THREE.MathUtils.degToRad(28);
+    controls.maxPolarAngle = THREE.MathUtils.degToRad(82);
+    controls.minDistance = 8;
+    controls.maxDistance = 28;
+    controls.enablePan = false;
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const interactive = [];
+
+    function makeCanvasTexture(drawFn, size = 512) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, size);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    function addGround() {
+      const floorTex = makeCanvasTexture((ctx, s) => {
+        ctx.fillStyle = '#d9cbb4';
+        ctx.fillRect(0, 0, s, s);
+        const brickW = 90;
+        const brickH = 46;
+        for (let y = 0; y < s; y += brickH) {
+          for (let x = 0; x < s + brickW; x += brickW) {
+            const offset = (y / brickH) % 2 === 0 ? 0 : brickW / 2;
+            const bx = x + offset;
+            if (bx > s) continue;
+            ctx.fillStyle = ((x + y) / brickW) % 2 ? '#ccb79c' : '#c5b098';
+            ctx.fillRect(bx + 2, y + 2, brickW - 4, brickH - 4);
+            ctx.strokeStyle = 'rgba(106, 84, 58, 0.22)';
+            ctx.strokeRect(bx + 2, y + 2, brickW - 4, brickH - 4);
+          }
+        }
+        ctx.globalAlpha = 0.2;
+        for (let i = 0; i < 20; i++) {
+          ctx.fillStyle = i % 2 ? '#fff' : '#8f7c69';
+          ctx.beginPath();
+          ctx.arc(Math.random() * s, Math.random() * s, 4 + Math.random() * 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(4, 24);
+
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 120),
+        new THREE.MeshStandardMaterial({ map: floorTex, roughness: 1, metalness: 0 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const sideWallMaterial = new THREE.MeshStandardMaterial({ color: 0xe6dccf, roughness: 1 });
+      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(120, 8), sideWallMaterial);
+      leftWall.rotation.y = Math.PI / 2;
+      leftWall.position.set(-9, 4, 0);
+      scene.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(120, 8), sideWallMaterial.clone());
+      rightWall.rotation.y = -Math.PI / 2;
+      rightWall.position.set(9, 4, 0);
+      scene.add(rightWall);
+    }
+
+    function addSky() {
+      const skyTex = makeCanvasTexture((ctx, s) => {
+        const g = ctx.createLinearGradient(0, 0, 0, s);
+        g.addColorStop(0, '#b7d2e6');
+        g.addColorStop(0.56, '#e3edf2');
+        g.addColorStop(1, '#f8ead7');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, s, s);
+
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = '#fffdf7';
+        for (let i = 0; i < 8; i++) {
+          const x = 60 + i * 56;
+          const y = 90 + Math.sin(i * 0.7) * 12;
+          ctx.beginPath();
+          ctx.arc(x, y, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x + 18, y + 2, 24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = '#8da5b9';
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(80 + i * 110, 380);
+          ctx.lineTo(140 + i * 110, 250 + (i % 2) * 16);
+          ctx.lineTo(220 + i * 110, 380);
+          ctx.closePath();
+          ctx.fill();
+        }
+      });
+      const sky = new THREE.Mesh(
+        new THREE.SphereGeometry(90, 24, 18),
+        new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide })
+      );
+      scene.add(sky);
+    }
+
+    function addLights() {
+      scene.add(new THREE.AmbientLight(0xffffff, 1.7));
+      const key = new THREE.DirectionalLight(0xfff3df, 2.4);
+      key.position.set(8, 16, 10);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      scene.add(key);
+
+      const warm = new THREE.PointLight(0xffc57a, 1.6, 35, 2);
+      warm.position.set(-4, 5, 4);
+      scene.add(warm);
+
+      const cool = new THREE.PointLight(0xa9dfff, 0.9, 40, 2);
+      cool.position.set(5, 6, -12);
+      scene.add(cool);
+    }
+
+    function makePlinth(x, z) {
+      const group = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(1.8, 0.6, 1.8),
+        new THREE.MeshStandardMaterial({ color: 0xb79062, roughness: 0.95 })
+      );
+      base.position.y = 0.3;
+      base.castShadow = true;
+      base.receiveShadow = true;
+      group.add(base);
+
+      const pedestal = new THREE.Mesh(
+        new THREE.BoxGeometry(1.2, 0.28, 1.2),
+        new THREE.MeshStandardMaterial({ color: 0xeee2cb, roughness: 0.9 })
+      );
+      pedestal.position.y = 0.79;
+      pedestal.castShadow = true;
+      group.add(pedestal);
+
+      group.position.set(x, 0, z);
+      scene.add(group);
+      return group;
+    }
+
+    function addLabelPlane(text, w = 1.2, h = 0.45) {
+      const tex = makeCanvasTexture((ctx, s) => {
+        ctx.clearRect(0, 0, s, s);
+        ctx.fillStyle = 'rgba(255,255,255,0.0)';
+        ctx.fillRect(0, 0, s, s);
+        ctx.fillStyle = 'rgba(255, 252, 246, 0.9)';
+        roundRect(ctx, 20, 70, s - 40, 260, 28);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(140, 90, 43, 0.28)';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        ctx.fillStyle = '#6f4522';
+        ctx.font = 'bold 72px PingFang SC, Microsoft YaHei, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, s / 2, s / 2);
+      });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+      mesh.userData.isInteractive = true;
+      return mesh;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function createExhibit(data) {
+      const { name, description, position, side, kind } = data;
+      const plinth = makePlinth(position.x, position.z);
+      plinth.position.y = 0;
+
+      const exhibit = new THREE.Group();
+      exhibit.position.set(position.x, 1.18, position.z);
+      exhibit.userData = { name, description };
+
+      let main;
+      if (kind === 'book') {
+        const coverGeo = new THREE.BoxGeometry(1.45, 0.38, 0.95);
+        const coverTex = makeCanvasTexture((ctx, s) => {
+          ctx.fillStyle = '#9b6a35';
+          ctx.fillRect(0, 0, s, s);
+          ctx.fillStyle = '#f8efdd';
+          ctx.fillRect(24, 24, s - 48, s - 48);
+          ctx.strokeStyle = '#8a5a2f';
+          ctx.lineWidth = 18;
+          ctx.strokeRect(32, 32, s - 64, s - 64);
+          ctx.fillStyle = '#6a4322';
+          ctx.font = 'bold 54px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('考工记', s / 2, s / 2 - 26);
+          ctx.font = '26px serif';
+          ctx.fillText('劳动之技', s / 2, s / 2 + 32);
+        });
+        const mat = new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.85 });
+        main = new THREE.Mesh(coverGeo, mat);
+        main.castShadow = true;
+        main.rotation.y = -0.4;
+
+        const scrollLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.9, 18), new THREE.MeshStandardMaterial({ color: 0xc6a06a }));
+        scrollLeft.rotation.z = Math.PI / 2;
+        scrollLeft.position.set(-0.75, 0, 0);
+        const scrollRight = scrollLeft.clone();
+        scrollRight.position.x = 0.75;
+        exhibit.add(scrollLeft, scrollRight);
+      } else if (kind === 'plough') {
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.18), new THREE.MeshStandardMaterial({ color: 0xa86a34, roughness: 0.9 }));
+        beam.rotation.z = -0.2;
+        beam.position.set(0, 0.15, 0);
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 12), new THREE.MeshStandardMaterial({ color: 0x6c4a2f, roughness: 1 }));
+        handle.rotation.z = Math.PI * 0.35;
+        handle.position.set(-0.35, 0.55, 0.05);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.34, 0.08), new THREE.MeshStandardMaterial({ color: 0x82624a, roughness: 0.75 }));
+        blade.position.set(0.58, -0.02, 0);
+        blade.rotation.z = -0.28;
+        const brace = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 10), new THREE.MeshStandardMaterial({ color: 0x8b5e35 }));
+        brace.rotation.z = Math.PI / 2;
+        brace.position.set(-0.1, 0.22, 0);
+        main = new THREE.Group();
+        main.add(beam, handle, blade, brace);
+        main.rotation.y = 0.2;
+      } else if (kind === 'season') {
+        const discTex = makeCanvasTexture((ctx, s) => {
+          ctx.clearRect(0, 0, s, s);
+          const g = ctx.createRadialGradient(s/2, s/2, 40, s/2, s/2, 240);
+          g.addColorStop(0, 'rgba(255, 248, 228, 1)');
+          g.addColorStop(1, 'rgba(255, 195, 111, 0.85)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(s/2, s/2, 235, 0, Math.PI*2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.font = 'bold 64px PingFang SC, Microsoft YaHei, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('小满', s/2, s/2 - 16);
+          ctx.font = '28px PingFang SC, Microsoft YaHei, sans-serif';
+          ctx.fillText('麦穗渐盈', s/2, s/2 + 40);
+          ctx.strokeStyle = 'rgba(125, 80, 29, 0.5)';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(s/2, s/2, 228, 0, Math.PI*2);
+          ctx.stroke();
+        });
+        main = new THREE.Mesh(
+          new THREE.CircleGeometry(0.76, 40),
+          new THREE.MeshStandardMaterial({ map: discTex, transparent: true, roughness: 0.95 })
+        );
+        main.rotation.x = -0.1;
+        main.rotation.y = 0.5;
+      } else if (kind === 'cloth') {
+        const clothTex = makeCanvasTexture((ctx, s) => {
+          ctx.fillStyle = '#d69d74';
+          ctx.fillRect(0, 0, s, s);
+          for (let i = 0; i < 8; i++) {
+            ctx.fillStyle = i % 2 ? 'rgba(114, 164, 134, 0.8)' : 'rgba(245, 235, 222, 0.8)';
+            ctx.fillRect(i * 64, 0, 38, s);
+          }
+          for (let y = 0; y < 8; y++) {
+            ctx.fillStyle = y % 2 ? 'rgba(189, 123, 89, 0.22)' : 'rgba(255,255,255,0.18)';
+            ctx.fillRect(0, y * 64, s, 20);
+          }
+          ctx.fillStyle = 'rgba(255,255,255,0.55)';
+          ctx.beginPath();
+          ctx.arc(90, 100, 58, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.55;
+          for (let i = 0; i < 14; i++) {
+            ctx.strokeStyle = i % 2 ? '#b36b4f' : '#6c8f73';
+            ctx.beginPath();
+            ctx.moveTo(110 + i * 20, 30);
+            ctx.bezierCurveTo(80 + i * 15, 120, 180 + i * 12, 220, 150 + i * 10, 300);
+            ctx.stroke();
+          }
+        });
+        main = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.55, 0.98),
+          new THREE.MeshStandardMaterial({ map: clothTex, side: THREE.DoubleSide, roughness: 0.95 })
+        );
+        main.rotation.y = -0.3;
+      }
+
+      if (main) {
+        main.castShadow = true;
+        exhibit.add(main);
+      }
+
+      const halo = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.08, 42),
+        new THREE.MeshBasicMaterial({ color: 0xc79a5a, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+      );
+      halo.rotation.x = -Math.PI / 2;
+      halo.position.y = 0.84;
+      exhibit.add(halo);
+
+      const label = addLabelPlane(name, 1.65, 0.52);
+      label.position.set(0, 1.62, 0);
+      exhibit.add(label);
+
+      exhibit.userData.main = main;
+      exhibit.userData.halo = halo;
+      exhibit.userData.label = label;
+      exhibit.userData.plinth = plinth;
+      exhibit.userData.floatPhase = Math.random() * Math.PI * 2;
+
+      if (side === 'left') exhibit.rotation.y = Math.PI * 0.04;
+      if (side === 'right') exhibit.rotation.y = -Math.PI * 0.04;
+
+      scene.add(exhibit);
+      interactive.push(exhibit);
+      return exhibit;
+    }
+
+    function addCorridorDecor() {
+      for (let i = 0; i < 12; i++) {
+        const z = -50 + i * 9;
+        const arch = new THREE.Mesh(
+          new THREE.TorusGeometry(6.8, 0.09, 8, 40),
+          new THREE.MeshStandardMaterial({ color: 0xd8c4a8, roughness: 1 })
+        );
+        arch.rotation.x = Math.PI / 2;
+        arch.position.set(0, 6.8, z);
+        arch.material.opacity = 0.55;
+        arch.material.transparent = true;
+        scene.add(arch);
+
+        const lampL = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0xffe4b1 })
+        );
+        lampL.position.set(-7.2, 5.7, z);
+        scene.add(lampL);
+        const lampR = lampL.clone();
+        lampR.position.x = 7.2;
+        scene.add(lampR);
+      }
+    }
+
+    function addParticles() {
+      const count = 220;
+      const positions = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3 + 0] = (Math.random() - 0.5) * 34;
+        positions[i * 3 + 1] = Math.random() * 18 + 1;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 95;
+        speeds[i] = 0.2 + Math.random() * 0.55;
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('speed', new THREE.BufferAttribute(speeds, 1));
+      const material = new THREE.PointsMaterial({
+        color: 0xf7dca6,
+        size: 0.09,
+        transparent: true,
+        opacity: 0.7,
+        depthWrite: false
+      });
+      const points = new THREE.Points(geometry, material);
+      scene.add(points);
+      return points;
+    }
+
+    addGround();
+    addSky();
+    addLights();
+    addCorridorDecor();
+
+    const exhibits = [
+      createExhibit({
+        name: '《考工记》书卷',
+        description: '以古代工艺典籍为灵感，寓意劳动智慧与技艺传承。书卷不仅记录工匠经验，也体现了古人对器物、制度与尺度的严谨理解。',
+        position: { x: -4.2, z: -8 },
+        side: 'left',
+        kind: 'book'
+      }),
+      createExhibit({
+        name: '传统犁具',
+        description: '模拟农耕时代常见犁具结构，象征春耕秋收的劳动节律。它连接土壤、人与季节，是中华农耕文明的重要器物之一。',
+        position: { x: 4.2, z: -20 },
+        side: 'right',
+        kind: 'plough'
+      }),
+      createExhibit({
+        name: '小满节气符号',
+        description: '以“小满”为主题，呈现麦穗渐盈、万物将熟的节气意象。小满提醒人们尊重自然节律，也展现劳动与时令相互成就的关系。',
+        position: { x: -4.2, z: -33 },
+        side: 'left',
+        kind: 'season'
+      }),
+      createExhibit({
+        name: '草木染布匹',
+        description: '通过手工草木染色形成温润纹样，体现劳动中的审美表达。自然材料、手工技艺与生活器物在此融为一体，展现非遗工艺的温度。',
+        position: { x: 4.2, z: -46 },
+        side: 'right',
+        kind: 'cloth'
+      })
+    ];
+
+    const particles = addParticles();
+
+    function openModal(title, description) {
+      modalTitle.textContent = title;
+      modalBody.textContent = description;
+      modalBackdrop.classList.add('show');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('show');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function updateCursor(intersects) {
+      canvas.style.cursor = intersects.length ? 'pointer' : 'grab';
+    }
+
+    function onPointerMove(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(interactive, true);
+      updateCursor(intersects);
+    }
+
+    function onClick(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(interactive, true);
+      if (!intersects.length) return;
+
+      let obj = intersects[0].object;
+      while (obj && !obj.userData?.name) obj = obj.parent;
+      if (obj?.userData?.name) {
+        openModal(obj.userData.name, obj.userData.description);
+      }
+    }
+
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('click', onClick);
+
+    function resize() {
+      const w = area.clientWidth;
+      const h = area.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    }
+    window.addEventListener('resize', resize);
+
+    const clock = new THREE.Clock();
+    let loadingDismissed = false;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      controls.update();
+
+      exhibits.forEach((group, index) => {
+        const phase = group.userData.floatPhase + index * 0.6;
+        group.position.y = 1.18 + Math.sin(elapsed * 1.5 + phase) * 0.08;
+        if (group.userData.main) {
+          group.userData.main.rotation.y += 0.004;
+        }
+        if (group.userData.halo) {
+          group.userData.halo.material.opacity = 0.18 + Math.sin(elapsed * 2 + phase) * 0.05;
+        }
+      });
+
+      const pos = particles.geometry.attributes.position;
+      const speed = particles.geometry.attributes.speed;
+      for (let i = 0; i < pos.count; i++) {
+        pos.array[i * 3 + 1] -= 0.003 * speed.array[i];
+        pos.array[i * 3 + 0] += Math.sin(elapsed * 0.25 + i) * 0.0006;
+        if (pos.array[i * 3 + 1] < 0.7) {
+          pos.array[i * 3 + 1] = 18 + Math.random() * 6;
+          pos.array[i * 3 + 0] = (Math.random() - 0.5) * 34;
+          pos.array[i * 3 + 2] = (Math.random() - 0.5) * 95;
+        }
+      }
+      pos.needsUpdate = true;
+      particles.rotation.y = elapsed * 0.03;
+
+      renderer.render(scene, camera);
+
+      if (!loadingDismissed && elapsed > 0.4) {
+        loadingMask.classList.add('hide');
+        loadingDismissed = true;
+      }
+    }
+
+    resize();
+    animate();
+  </script>
+</body>
+</html>

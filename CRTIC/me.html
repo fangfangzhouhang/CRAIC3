@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="我的花园 - 华理·劳动书院" />
+    <title>我的花园 · 华理劳动书院</title>
+    <link rel="stylesheet" href="main style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+</head>
+
+<body class="news-page garden-page">
+    <header>
+        <div class="top-nav-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告..." aria-label="搜索" />
+                <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div id="user-status">
+                <a href="profile.html" class="btn login-btn" target="_blank" aria-label="个人中心">
+                    个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <a href="feedback.html" class="btn forum-btn" aria-label="用户反馈">
+                用户反馈 <i class="fas fa-comments" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="time-display" role="status" aria-live="polite">
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <h1>我的花园</h1>
+            <h2 class="subtitle">劳动成长·个人中心</h2>
+
+            <nav>
+                <ul id="nav">
+                    <li class="slide2"></li>
+                    <li><a href="main page.html">首页</a></li>
+                    <li><a href="sports.html">跃动</a></li>
+                    <li><a href="service.html" class="active">力行</a></li>
+                    <li><a href="smart.html">智创</a></li>
+                    <li><a href="art.html">艺境</a></li>
+                    <li><a href="me.html">我域</a></li>
+                </ul>
+            </nav>
+
+            <!-- 用户信息卡 -->
+            <div class="card" style="text-align: center; background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;"><i class="fas fa-user-circle"></i></div>
+                <h2 id="user-nickname" style="margin: 0 0 0.5rem; color: #1b5e20;"></h2>
+                <p style="margin: 0.5rem 0; color: #4e7c59; font-size: 1.1rem;">
+                    <strong>劳动总次数：<span id="total-labor">0</span> 次</strong>
+                </p>
+            </div>
+
+            <!-- 劳动成长树 -->
+            <section style="margin-top: 2rem;">
+                <h3>劳动成长树</h3>
+                <div class="card" style="text-align: center;">
+                    <p style="color: #999; margin: 0 0 1rem;">根据劳动次数，你的成长树在慢慢长大～</p>
+                    <canvas id="growth-tree" width="300" height="300" style="border: 1px solid #eee; border-radius: 8px; margin: 0 auto;"></canvas>
+                    <p id="growth-stage" style="margin-top: 1rem; color: #4a90e2; font-weight: 600;"></p>
+                    <button id="watering-btn" class="btn forum-btn" style="margin-top: 1rem;">
+                        <i class="fas fa-droplet"></i> 浇水（完成一次劳动）
+                    </button>
+                </div>
+            </section>
+
+            <!-- 勋章墙 -->
+            <section style="margin-top: 2rem;">
+                <h3>勋章墙</h3>
+                <div class="card">
+                    <div id="badge-wall" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 12px;"></div>
+                </div>
+            </section>
+
+            <!-- 劳动角色 -->
+            <section style="margin-top: 2rem;">
+                <h3>劳动角色分析</h3>
+                <div id="role-analysis"></div>
+            </section>
+
+            <!-- 报名记录 -->
+            <section style="margin-top: 2rem;">
+                <h3>我的报名记录</h3>
+                <div class="card">
+                    <div id="signup-records"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        let currentUser = null;
+
+        function checkLoginStatus() {
+            const user = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (user) {
+                currentUser = JSON.parse(user);
+                document.getElementById('user-nickname').textContent = currentUser.nickname;
+                userStatus.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: white; font-size: 14px;">欢迎，${currentUser.nickname}</span>
+                        <a href="profile.html" class="btn login-btn" style="margin-left: 10px;">
+                            个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                        </a>
+                        <button id="logout-btn" class="btn login-btn">
+                            退出登录 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('rememberedUser');
+                    alert('已退出登录');
+                    window.location.reload();
+                });
+            }
+        }
+        checkLoginStatus();
+
+        $(document).ready(function () {
+            $('#nav a').on('mouseover', function () {
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $('#nav .slide2').css({ opacity: 1, left: position.left, width: width }).addClass('squeeze');
+            });
+            $('#nav a').on('mouseout', function () {
+                $('#nav .slide2').css({ opacity: 0 }).removeClass('squeeze');
+            });
+        });
+
+        // 初始化用户成长数据
+        function initGrowth() {
+            if (!localStorage.getItem('userGrowth')) {
+                localStorage.setItem('userGrowth', JSON.stringify({ growth: 0 }));
+            }
+        }
+        initGrowth();
+
+        // 绘制成长树
+        function drawTree() {
+            const canvas = document.getElementById('growth-tree');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const growth = JSON.parse(localStorage.getItem('userGrowth') || '{"growth":0}').growth;
+            const totalLabor = growth; // 劳动次数 = 成长值
+
+            let stageText = '小苗期';
+            let treeColor = '#90ee90';
+            let maxHeight = 80;
+
+            if (totalLabor >= 20) {
+                stageText = '开花期 🌸';
+                treeColor = '#ff69b4';
+                maxHeight = 150;
+            } else if (totalLabor >= 10) {
+                stageText = '生长期 🌱';
+                treeColor = '#32cd32';
+                maxHeight = 120;
+            }
+
+            // 画树干
+            ctx.fillStyle = '#8b4513';
+            ctx.fillRect(130, 180, 40, 80);
+
+            // 画树冠（圆形）
+            ctx.fillStyle = treeColor;
+            ctx.beginPath();
+            const radius = Math.min(maxHeight / 2, 40 + totalLabor / 2);
+            ctx.arc(150, 140, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            document.getElementById('total-labor').textContent = totalLabor;
+            document.getElementById('growth-stage').textContent = stageText + `（${totalLabor} 次劳动）`;
+        }
+
+        // 浇水（增加劳动次数）
+        document.getElementById('watering-btn').addEventListener('click', function () {
+            const growth = JSON.parse(localStorage.getItem('userGrowth') || '{"growth":0}');
+            growth.growth++;
+            localStorage.setItem('userGrowth', JSON.stringify(growth));
+            drawTree();
+            renderSignups();
+            alert('🌱 浇水成功！树长大了一点');
+        });
+
+        // 初始化徽章数据
+        function initBadges() {
+            if (!localStorage.getItem('myBadges')) {
+                localStorage.setItem('myBadges', JSON.stringify([]));
+            }
+        }
+        initBadges();
+
+        const badgeList = ['除草大师', '暖心助人', '匠心手作', '绿化卫士', '书籍守护者', '社区英雄', '劳动先锋', '整洁卫士', '志愿之星', '创意达人'];
+
+        // 渲染勋章墙
+        function renderBadges() {
+            const badges = JSON.parse(localStorage.getItem('myBadges') || '[]');
+            let html = '';
+            for (let i = 0; i < 10; i++) {
+                const found = badges.includes(badgeList[i]);
+                html += `<div style="text-align: center; cursor: pointer;" title="${badgeList[i]}">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background: ${found ? '#ffc107' : '#ddd'}; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto; transition: all 0.3s;">
+                        ${found ? '<i class="fas fa-star" style="color: #fff;"></i>' : '?'}
+                    </div>
+                    <p style="font-size: 0.8rem; margin: 6px 0 0; color: #333;">${found ? badgeList[i] : '未获得'}</p>
+                </div>`;
+            }
+            document.getElementById('badge-wall').innerHTML = html;
+        }
+
+        // 渲染劳动角色
+        function renderRoles() {
+            const signups = JSON.parse(localStorage.getItem('userSignups') || '[]');
+            const roleScores = {
+                '园艺师': 0,
+                '服务达人': 0,
+                '手作匠人': 0
+            };
+
+            // 模拟统计
+            const sampleActivities = ['活动', '服务', '手工'];
+            sampleActivities.forEach((act, idx) => {
+                roleScores[Object.keys(roleScores)[idx]] = Math.floor(Math.random() * 100);
+            });
+
+            let html = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">';
+            for (let role in roleScores) {
+                const score = roleScores[role];
+                html += `<div class="card" style="background: linear-gradient(135deg, #f5f5f5, #e0e0e0);">
+                    <h4 style="margin: 0 0 0.5rem; color: #333;">${role}</h4>
+                    <div style="height: 20px; background: #ddd; border-radius: 10px; overflow: hidden;">
+                        <div style="height: 100%; width: ${score}%; background: linear-gradient(90deg, #4caf50, #8bc34a); transition: width 0.3s;"></div>
+                    </div>
+                    <p style="margin: 0.5rem 0 0; font-size: 0.9rem; color: #666;">${score}%</p>
+                </div>`;
+            }
+            html += '</div>';
+            document.getElementById('role-analysis').innerHTML = html;
+        }
+
+        // 渲染报名记录
+        function renderSignups() {
+            const signups = JSON.parse(localStorage.getItem('userSignups') || '[]');
+            const html = signups.length > 0
+                ? signups.map((s, idx) => `<p style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <strong>${s.name}</strong> <span style="color: #999; margin-left: 1rem;">• ${s.type === 'activity' ? '劳动活动' : '志愿服务'}</span>
+                </p>`).join('')
+                : '<p style="text-align: center; color: #999;">暂无报名记录，快去 <a href="practice.html" style="color: #4a90e2;">躬行实践</a> 报名吧！</p>';
+            document.getElementById('signup-records').innerHTML = html;
+        }
+
+        drawTree();
+        renderBadges();
+        renderRoles();
+        renderSignups();
+    </script>
+</body>
+</html>

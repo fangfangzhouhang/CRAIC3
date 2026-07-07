@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="文化源流 · 劳动千年 - 华理·劳动书院" />
+    <title>文化源流 · 华理劳动书院</title>
+    <link rel="stylesheet" href="main style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+</head>
+
+<body class="news-page culture-page">
+    <header>
+        <div class="top-nav-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告..." aria-label="搜索" />
+                <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div id="user-status">
+                <a href="profile.html" class="btn login-btn" target="_blank" aria-label="个人中心">
+                    个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <a href="feedback.html" class="btn forum-btn" aria-label="用户反馈">
+                用户反馈 <i class="fas fa-comments" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="time-display" role="status" aria-live="polite">
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <h1>文化源流 · 劳动千年</h1>
+            <h2 class="subtitle">从《考工记》到智能时代</h2>
+
+            <nav>
+                <ul id="nav">
+                    <li class="slide2"></li>
+                    <li><a href="main page.html">首页</a></li>
+                    <li><a href="sports.html" class="active">跃动</a></li>
+                    <li><a href="service.html">力行</a></li>
+                    <li><a href="smart.html">智创</a></li>
+                    <li><a href="art.html">艺境</a></li>
+                    <li><a href="me.html">我域</a></li>
+                </ul>
+            </nav>
+
+            <section class="culture-overview">
+                <h3>劳动文化概述</h3>
+                <p>
+                    华东理工大学劳动教育与创新创业服务中心自2022年成立以来，始终坚持“以劳树德、以劳增智、以劳强体、以劳育美、以劳创新”理念。
+                    从古代匠心流传到现代智慧劳动，劳动不仅是技能的传承，更是文化的延续与精神的融合。
+                </p>
+            </section>
+
+            <section class="timeline-section">
+                <div class="section-header">
+                    <div>
+                        <h3>劳动文化时间轴</h3>
+                        <p>沿着劳动精神的脉络，回望历史节点。</p>
+                    </div>
+                    <span class="tag">横向滚动查看</span>
+                </div>
+                <div class="timeline-scroll">
+                    <div class="timeline-item">
+                        <div class="timeline-card">
+                            <span class="timeline-year">先秦</span>
+                            <h4>《考工记》成书</h4>
+                            <p>中国古代手工业技艺体系经典，记录匠人劳动智慧与规范。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-card">
+                            <span class="timeline-year">1920年代</span>
+                            <h4>陶行知“教学做合一”</h4>
+                            <p>提出劳动即教育，强调实践中学习、学习中实践。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-card">
+                            <span class="timeline-year">1952年</span>
+                            <h4>华理建校劳动</h4>
+                            <p>华东理工大学师生校园建设与劳动实践，弘扬劳动精神。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-card">
+                            <span class="timeline-year">2024年</span>
+                            <h4>上海工匠风采</h4>
+                            <p>当代劳动者以创新与精细工艺展现新时代工匠精神。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="solar-term-section">
+                <div class="solar-term-card">
+                    <div class="solar-term-top">
+                        <div>
+                            <span class="small-title">当令节气</span>
+                            <h3>小满</h3>
+                        </div>
+                        <div class="solar-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                    </div>
+                    <p class="solar-term-sub">农历四月十五 · 公历5月20-22日</p>
+                    <div class="solar-term-quote">
+                        <i class="fas fa-quote-left"></i>
+                        小满小满，麦粒渐满。苦菜秀，野荞麦生。
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="heritage-section">
+                <div class="section-header">
+                    <div>
+                        <h3>非遗传承卡片</h3>
+                        <p>点击卡片查看传统劳动技艺的故事与传承。</p>
+                    </div>
+                </div>
+                <div class="heritage-cards">
+                    <button class="heritage-card" data-craft="dye" aria-label="草木染">
+                        <div class="heritage-circle"><i class="fas fa-palette"></i></div>
+                        <h4>草木染</h4>
+                        <p>一草一木染色，染出自然与手作的温度。</p>
+                    </button>
+
+                    <button class="heritage-card" data-craft="paper" aria-label="剪纸">
+                        <div class="heritage-circle"><i class="fas fa-cut"></i></div>
+                        <h4>剪纸</h4>
+                        <p>一剪一刻，纸上劳动与文化共同绽放。</p>
+                    </button>
+
+                    <button class="heritage-card" data-craft="wood" aria-label="木作">
+                        <div class="heritage-circle"><i class="fas fa-hammer"></i></div>
+                        <h4>木作</h4>
+                        <p>木材与双手对话，匠心在细节中生长。</p>
+                    </button>
+                </div>
+            </section>
+
+            <section class="quote-wall">
+                <div class="quote-head">
+                    <h3>劳动名言墙</h3>
+                    <button id="refresh-quote" class="btn forum-btn" type="button">换一句</button>
+                </div>
+                <div class="quote-card" id="quote-card">
+                    <p>劳动最光荣，劳动最崇高，劳动最伟大，劳动最美丽。</p>
+                    <span>—— 《关于发展社会主义精神文明的决定》</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="heritage-modal" class="heritage-modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="关闭">&times;</button>
+            <h2 id="modal-title">非遗工艺</h2>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                userStatus.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: white; font-size: 14px;">欢迎，${user.nickname}</span>
+                        <a href="profile.html" class="btn login-btn" style="margin-left: 10px;">
+                            个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                        </a>
+                        <button id="logout-btn" class="btn login-btn">
+                            退出登录 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('rememberedUser');
+                    alert('已退出登录');
+                    window.location.reload();
+                });
+            }
+        }
+        checkLoginStatus();
+
+        $(document).ready(function () {
+            $('#nav a').on('mouseover', function () {
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $('#nav .slide2').css({ opacity: 1, left: position.left, width: width }).addClass('squeeze');
+            });
+            $('#nav a').on('mouseout', function () {
+                $('#nav .slide2').css({ opacity: 0 }).removeClass('squeeze');
+            });
+        });
+
+        const quotes = [
+            '劳动最光荣，劳动最崇高，劳动最伟大，劳动最美丽。',
+            '幸福不是从天上掉下来的，而是靠劳动换来的。',
+            '一粥一饭，当思来之不易；半丝半缕，恒念物力维艰。',
+            '天才就是劳动的天才，聪明就是努力的聪明。'
+        ];
+
+        function refreshQuote() {
+            const text = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote-card').innerHTML = `<p>${text}</p><span>—— 劳动名言</span>`;
+        }
+
+        document.getElementById('refresh-quote').addEventListener('click', refreshQuote);
+        setInterval(refreshQuote, 10000);
+
+        const heritageData = {
+            dye: {
+                title: '草木染',
+                description: '草木染是用植物的叶、根、花、果等天然材料提取色素，浸染纺织品的传统手工艺。它融合了劳动、自然与色彩的智慧。'
+            },
+            paper: {
+                title: '剪纸',
+                description: '剪纸是一种以劳动创造为核心的民间艺术，通过简单的工具和纸张，表现丰富的文化意象与生活美学。'
+            },
+            wood: {
+                title: '木作',
+                description: '木作工艺讲究选材、雕刻与打磨，是传统劳动与现代设计结合的典范，体现匠心与耐心。'
+            }
+        };
+
+        document.querySelectorAll('.heritage-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+                const key = this.getAttribute('data-craft');
+                const data = heritageData[key];
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-description').textContent = data.description;
+                const modal = document.getElementById('heritage-modal');
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        document.querySelector('.modal-close').addEventListener('click', function () {
+            const modal = document.getElementById('heritage-modal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+        });
+
+        document.getElementById('heritage-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                this.setAttribute('aria-hidden', 'true');
+            }
+        });
+    </script>
+</body>
+</html>

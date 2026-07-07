@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChillBot AI - 智能写作助手</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ====================== */
+    /* 1. 全局变量与基础重置   */
+    /* ====================== */
+    :root {
+      --bg: #f4efe6;
+      --surface: #fffaf0;
+      --text: #111111;
+      --muted: #6f6d63;
+      --green-900: #132413;
+      --green-800: #20361f;
+      --green-700: #39542f;
+      --green-500: #8ea85b;
+      --green-300: #c9db8f;
+      --accent: #d0e39a;
+      --radius-lg: 32px;
+      --radius-md: 20px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ====================== */
+    /* 2. 导航栏 Navbar       */
+    /* ====================== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      font-size: 20px;
+      color: var(--green-700);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-signup {
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-signup:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ====================== */
+    /* 3. Hero 区域          */
+    /* ====================== */
+    .hero-wrapper {
+      padding: 0 40px;
+    }
+
+    .hero {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: 640px;
+      background: 
+        radial-gradient(circle at 70% 35%, rgba(142, 168, 91, 0.9), rgba(57, 84, 47, 0.85) 40%, rgba(19, 36, 19, 1) 90%);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(19, 36, 19, 0.25);
+      padding: 60px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 微光叠加层 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      color: #d7e6a2;
+      font-size: 14px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: 300;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 36px;
+    }
+
+    .title-highlight {
+      display: inline-block;
+      margin: 0 12px;
+      transform: rotate(-6deg);
+      background: var(--accent);
+      color: var(--green-900);
+      padding: 0 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--accent);
+      color: var(--green-900);
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .pill-tag {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* 浮动模拟卡片 */
+    .mockup-card {
+      position: absolute;
+      right: 60px;
+      bottom: 50px;
+      width: 440px;
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      border: 4px solid rgba(255,255,255,0.1);
+      transform: rotate(-3deg) translateY(20px);
+      z-index: 3;
+    }
+
+    .mockup-header {
+      height: 40px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      justify-content: space-between;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+
+    .mockup-title-sm {
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+    }
+
+    .mockup-body {
+      padding: 28px;
+    }
+
+    .mockup-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .mockup-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--green-900);
+    }
+
+    .mockup-suggestion {
+      background: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .mockup-suggestion p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .mockup-label {
+      font-size: 12px;
+      color: #a5a59b;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* ====================== */
+    /* 4. Feature 区域       */
+    /* ====================== */
+    .section-wrapper {
+      padding: 80px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+      border-color: rgba(0,0,0,0.1);
+    }
+
+    /* 特殊高亮卡片 */
+    .feature-card.highlighted {
+      background: var(--green-900);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .feature-card.highlighted .feature-desc {
+      color: var(--green-300);
+    }
+
+    .feature-card.highlighted .feature-icon {
+      background: rgba(255,255,255,0.1);
+      color: var(--accent);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--green-700);
+      margin-bottom: 24px;
+    }
+
+    .feature-name {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ====================== */
+    /* 5. 响应式适配          */
+    /* ====================== */
+    @media (max-width: 1024px) {
+      .mockup-card {
+        display: none; /* 平板以下隐藏右侧浮动卡片 */
+      }
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 16px 24px;
+      }
+      .nav-links {
+        display: none; /* 移动端隐藏导航 */
+      }
+      .hero-wrapper {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 40px 24px;
+        min-height: 500px;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-wrapper {
+        padding: 60px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">✚</div>
+      <span>ChillBot</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+    </div>
+    <button class="btn-signup">Sign up for free</button>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <div class="hero-wrapper">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✨ Google’s favorite extension</div>
+        <h1 class="hero-title">
+          Create quick <span class="title-highlight">and</span> effective<br>AI writing
+        </h1>
+        <div class="hero-actions">
+          <button class="btn-primary">Sign up, it’s free!</button>
+          <div class="pill-tag">⭐ 4.9/5 Rating</div>
+          <div class="pill-tag">🚀 3.5M+ Installs</div>
+        </div>
+      </div>
+
+      <!-- 浮动模拟卡片 -->
+      <div class="mockup-card">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div class="mockup-title-sm">New Message</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-row">
+            <div class="mockup-avatar">✉️</div>
+            <div>
+              <div style="font-weight: 600; font-size: 15px;">Reminder</div>
+              <div style="color: var(--muted); font-size: 13px;">Your draft is ready</div>
+            </div>
+          </div>
+          <div class="mockup-suggestion">
+            <span class="mockup-label">AI suggestion</span>
+            <p>Rewrite this sentence to make it clearer and more concise for your readers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 功能区域 -->
+  <section id="features" class="section-wrapper">
+    <div class="section-header">
+      <div>
+        <div class="section-subtitle">Our Products</div>
+        <h2 class="section-title">8 tools — one platform</h2>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <!-- 普通卡片 -->
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <div>
+          <div class="feature-name">Paraphraser</div>
+          <div class="feature-desc">Rewrite text naturally and fluently without losing original meaning.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">◌</div>
+        <div>
+          <div class="feature-name">Grammar Checker</div>
+          <div class="feature-desc">Fix grammar, punctuation, and spelling mistakes instantly.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">●</div>
+        <div>
+          <div class="feature-name">Summarizer</div>
+          <div class="feature-desc">Shorten long articles into key bullet points effortlessly.</div>
+        </div>
+      </div>
+
+      <!-- 高亮卡片 (重点模仿) -->
+      <div class="feature-card highlighted">
+        <div class="feature-icon">↗</div>
+        <div>
+          <div class="feature-name">Citation Generator</div>
+          <div class="feature-desc">Create accurate citations in APA, MLA, and Chicago formats fast.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <div>
+          <div class="feature-name">AI Detector</div>
+          <div class="feature-desc">Analyze text to see if it was written by a human or an AI.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">▶</div>
+        <div>
+          <div class="feature-name">Translator</div>
+          <div class="feature-desc">Translate text between 30+ languages with high accuracy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

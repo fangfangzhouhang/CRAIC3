@@ -1,0 +1,101 @@
+d:\创新赛\源代码 2.5\源代码\源代码(1)\源代码\main page.htmld:\创新赛\源代码 2.5\源代码\源代码(1)\源代码\main page.html<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录界面</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="wrapper">
+        <form id="loginForm">
+            <h2>登录</h2>
+
+            <div class="inputBox">
+                <span class="icon"></span>
+                <input type="email" id="email" placeholder="" required>
+                <label>邮箱</label>  
+            </div>
+            <div class="inputBox">
+                <span class="icon"></span>
+                <input type="password" id="password" placeholder="" required>
+                <label>密码</label>  
+            </div>
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" id="remember">
+                    记住密码
+                </label>
+                <a href="forgetpass.html">忘记密码</a>
+            </div>
+            <button type="submit">登录</button>
+            <div class="register-link">
+                <p>还没有账号？
+                <a href="signup.html">注册新账号</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // 简单的密码加密
+            function hashPassword(password) {
+                let hash = 0;
+                for (let i = 0; i < password.length; i++) {
+                    const char = password.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString();
+            }
+            
+            // 获取现有用户数据
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // 查找用户
+            const user = users.find(user => user.email === email && user.password === hashPassword(password));
+            
+            if (!user) {
+                alert('邮箱或密码错误');
+                return;
+            }
+            
+            // 保存登录状态
+            const userData = {
+                id: user.id,
+                username: user.username,
+                nickname: user.nickname,
+                email: user.email
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            if (remember) {
+                localStorage.setItem('rememberedUser', JSON.stringify(userData));
+            }
+            
+            alert('登录成功！');
+            window.location.href = 'main page.html';
+        });
+        
+        // 检查是否有记住的用户
+        window.onload = function() {
+            const rememberedUser = localStorage.getItem('rememberedUser');
+            if (rememberedUser) {
+                const user = JSON.parse(rememberedUser);
+                document.getElementById('email').value = user.email;
+                document.getElementById('remember').checked = true;
+            }
+        };
+    </script>
+</body>
+</html>

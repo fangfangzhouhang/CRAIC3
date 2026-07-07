@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="知行驿站 - 华理·劳动书院" />
+    <title>知行驿站 · 华理劳动书院</title>
+    <link rel="stylesheet" href="main style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="ecust.jpg" />
+</head>
+
+<body class="news-page station-page">
+    <header>
+        <div class="top-nav-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索劳动活动、志愿项目、通知公告..." aria-label="搜索" />
+                <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div id="user-status">
+                <a href="profile.html" class="btn login-btn" target="_blank" aria-label="个人中心">
+                    个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <a href="feedback.html" class="btn forum-btn" aria-label="用户反馈">
+                用户反馈 <i class="fas fa-comments" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="time-display" role="status" aria-live="polite">
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <h1>知行驿站</h1>
+            <h2 class="subtitle">通知·反馈·迭代</h2>
+
+            <nav>
+                <ul id="nav">
+                    <li class="slide2"></li>
+                    <li><a href="main page.html">首页</a></li>
+                    <li><a href="sports.html">跃动</a></li>
+                    <li><a href="service.html">力行</a></li>
+                    <li><a href="smart.html">智创</a></li>
+                    <li><a href="art.html">艺境</a></li>
+                    <li><a href="station.html" class="active">知行驿站</a></li>
+                </ul>
+            </nav>
+
+            <!-- 通知公告 -->
+            <section>
+                <h3 style="margin-top: 2rem;">通知公告</h3>
+                <div id="notice-list"></div>
+            </section>
+
+            <!-- 用户反馈表单 -->
+            <section>
+                <h3 style="margin-top: 2rem;">提交反馈</h3>
+                <div class="card">
+                    <form id="feedback-form">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">反馈类型：</label>
+                            <select id="feedback-type" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="">-- 请选择 --</option>
+                                <option value="bug">问题报告</option>
+                                <option value="suggestion">功能建议</option>
+                                <option value="praise">表扬/感谢</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">反馈内容：</label>
+                            <textarea id="feedback-content" placeholder="详细描述你的反馈..." style="width: 100%; height: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn forum-btn">提交反馈</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 迭代时间轴 -->
+            <section>
+                <h3 style="margin-top: 2rem;">迭代优化时间轴</h3>
+                <div class="timeline-vertical">
+                    <div class="timeline-item" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="min-width: 100px; text-align: right; font-weight: 600; color: #4a90e2;">2025-05-10</div>
+                        <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px; flex: 1;">
+                            <p style="margin: 0;"><strong>新增 AI 诗词功能</strong><br>智创工坊新增 AI 劳动诗人，用户可以输入心情生成劳动诗句。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="min-width: 100px; text-align: right; font-weight: 600; color: #4a90e2;">2025-05-01</div>
+                        <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px; flex: 1;">
+                            <p style="margin: 0;"><strong>优化报名流程</strong><br>简化劳动活动和志愿服务的报名步骤，提升用户体验。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="min-width: 100px; text-align: right; font-weight: 600; color: #4a90e2;">2025-04-20</div>
+                        <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px; flex: 1;">
+                            <p style="margin: 0;"><strong>上线文化源流页面</strong><br>新增劳动文化时间轴、节气模块、非遗传承卡片。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 管理员面板（仅限 admin） -->
+            <section id="admin-section" style="display: none;">
+                <h3 style="margin-top: 2rem;">管理反馈（管理员）</h3>
+                <div class="card">
+                    <div id="feedback-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        let currentUser = null;
+
+        function checkLoginStatus() {
+            const user = localStorage.getItem('currentUser');
+            const userStatus = document.getElementById('user-status');
+            if (user) {
+                currentUser = JSON.parse(user);
+                userStatus.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: white; font-size: 14px;">欢迎，${currentUser.nickname}</span>
+                        <a href="profile.html" class="btn login-btn" style="margin-left: 10px;">
+                            个人中心 <i class="fas fa-user" aria-hidden="true"></i>
+                        </a>
+                        <button id="logout-btn" class="btn login-btn">
+                            退出登录 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('rememberedUser');
+                    alert('已退出登录');
+                    window.location.reload();
+                });
+
+                // 检查是否为管理员
+                if (currentUser.username === 'admin') {
+                    document.getElementById('admin-section').style.display = 'block';
+                    renderFeedbackAdmin();
+                }
+            }
+        }
+        checkLoginStatus();
+
+        $(document).ready(function () {
+            $('#nav a').on('mouseover', function () {
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                $('#nav .slide2').css({ opacity: 1, left: position.left, width: width }).addClass('squeeze');
+            });
+            $('#nav a').on('mouseout', function () {
+                $('#nav .slide2').css({ opacity: 0 }).removeClass('squeeze');
+            });
+        });
+
+        // 通知公告
+        const notices = [
+            { id: 1, title: '5月校园劳动活动安排已发布', date: '2025-05-09', type: 'notice', content: '本月劳动活动包括绿化养护、卫生评比等。详见校园通告栏。' },
+            { id: 2, title: '志愿服务报名开启', date: '2025-05-08', type: 'notice', content: '图书馆、敬老院志愿项目现已开放报名，点击"躬行实践"查看详情。' },
+            { id: 3, title: '非遗文化体验活动成功举办', date: '2025-05-05', type: 'activity', content: '草木染、剪纸、木作三项工坊全面展开，参与学生获得"劳动达人"徽章。' }
+        ];
+
+        function renderNotices() {
+            const html = notices.map(notice => `
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h4 style="margin: 0;">${notice.title}</h4>
+                        <span style="background: ${notice.type === 'notice' ? '#e53935' : '#4a90e2'}; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">
+                            ${notice.type === 'notice' ? '通知' : '活动'}
+                        </span>
+                    </div>
+                    <p style="color: #999; font-size: 0.9rem; margin: 0.5rem 0;">${notice.date}</p>
+                    <p style="margin: 0.5rem 0;">${notice.content}</p>
+                    <button class="mark-read-btn" data-id="${notice.id}" style="margin-top: 0.5rem; padding: 6px 12px; background: #f0f0f0; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+                        <i class="fas fa-check"></i> 标记已读
+                    </button>
+                </div>
+            `).join('');
+            document.getElementById('notice-list').innerHTML = html;
+        }
+
+        // 初始化反馈数据
+        function initFeedbacks() {
+            if (!localStorage.getItem('feedbacks')) {
+                localStorage.setItem('feedbacks', JSON.stringify([]));
+            }
+        }
+        initFeedbacks();
+
+        // 提交反馈
+        document.getElementById('feedback-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const type = document.getElementById('feedback-type').value;
+            const content = document.getElementById('feedback-content').value.trim();
+            if (!type || !content) {
+                alert('请填写完整信息');
+                return;
+            }
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            feedbacks.push({
+                id: Date.now(),
+                type,
+                content,
+                user: currentUser ? currentUser.nickname : '游客',
+                date: new Date().toLocaleString('zh-CN'),
+                resolved: false
+            });
+            localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+            document.getElementById('feedback-form').reset();
+            alert('反馈提交成功，感谢你的建议！');
+            if (document.getElementById('admin-section').style.display !== 'none') {
+                renderFeedbackAdmin();
+            }
+        });
+
+        // 渲染管理员反馈列表
+        function renderFeedbackAdmin() {
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            const html = feedbacks.map(fb => `
+                <div style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem; background: ${fb.resolved ? '#f0f0f0' : '#fff'};">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <strong>${fb.user}</strong>
+                        <span style="color: #999; font-size: 0.9rem;">${fb.date}</span>
+                    </div>
+                    <p style="margin: 0.5rem 0;"><strong>类型：</strong> ${fb.type}</p>
+                    <p style="margin: 0.5rem 0;"><strong>内容：</strong> ${fb.content}</p>
+                    <button class="resolve-btn" data-id="${fb.id}" style="padding: 6px 12px; background: ${fb.resolved ? '#4caf50' : '#4a90e2'}; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        ${fb.resolved ? '✓ 已解决' : '标记已解决'}
+                    </button>
+                </div>
+            `).join('');
+            document.getElementById('feedback-list').innerHTML = html || '<p style="text-align: center; color: #999;">暂无反馈</p>';
+        }
+
+        // 管理员标记已解决
+        $(document).on('click', '.resolve-btn', function () {
+            const id = $(this).data('id');
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            const fb = feedbacks.find(f => f.id === id);
+            if (fb) {
+                fb.resolved = !fb.resolved;
+                localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+                renderFeedbackAdmin();
+            }
+        });
+
+        renderNotices();
+    </script>
+</body>
+</html>
